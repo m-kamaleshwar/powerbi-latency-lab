@@ -1,0 +1,13 @@
+-- question: Consumption GWh this year vs the same period last year
+-- level 2: a real date dimension, so SAMEPERIODLASTYEAR works. Mark dim_date
+-- as a date table on [date] in Power BI Desktop or this returns blank.
+DEFINE
+    MEASURE 'fact_reading'[GWh] =
+        CALCULATE ( SUM ( 'fact_reading'[value_mw] ) * 0.05 / 1000,
+            'dim_series'[series_code] = "CONS_FI" )
+EVALUATE
+SUMMARIZECOLUMNS (
+    'dim_date'[year],
+    "GWh", [GWh],
+    "GWh prior year", CALCULATE ( [GWh], SAMEPERIODLASTYEAR ( 'dim_date'[date] ) )
+)

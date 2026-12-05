@@ -1,0 +1,11 @@
+-- question: Total consumption energy (GWh) for the whole period
+-- level 1: same single table, but the value is a real double and the timestamp
+-- is a real datetime. No repair work at query time.
+EVALUATE
+ROW (
+    "Total consumption GWh",
+        CALCULATE (
+            SUM ( 'level1_typed'[value_mw] ) * 0.05 / 1000,
+            'level1_typed'[series_code] = "CONS_FI"
+        )
+)

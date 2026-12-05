@@ -1,0 +1,15 @@
+-- question: Average MW per day for consumption
+-- level 0: grouping on a text date, so the engine sorts strings and cannot use
+-- any date hierarchy. AVERAGEX over a FILTER repeats the string repair per row.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'level0_naive'[date_text],
+    "Avg MW",
+        AVERAGEX (
+            FILTER ( 'level0_naive', 'level0_naive'[series_code] = "CONS_FI" ),
+            VALUE (
+                SUBSTITUTE ( SUBSTITUTE ( 'level0_naive'[value_text], UNICHAR ( 160 ), "" ), ",", "." )
+            )
+        )
+)
+ORDER BY 'level0_naive'[date_text]

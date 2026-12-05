@@ -1,0 +1,6 @@
+-- question: Peak MW by series
+EVALUATE
+SUMMARIZECOLUMNS (
+    'level1_typed'[series_code],
+    "Peak MW", CALCULATE ( MAX ( 'level1_typed'[value_mw] ), 'level1_typed'[quality_flag] = "FINAL" )
+)

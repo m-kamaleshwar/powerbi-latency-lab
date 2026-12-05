@@ -1,0 +1,10 @@
+-- question: Average MW by month and series (matrix visual)
+-- level 3: group on the integer month and let the visual use month_name as a
+-- sort-by column. Fewer, narrower group-by columns means a smaller datacache.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'dim_date'[year],
+    'dim_date'[month_no],
+    'dim_series'[series_key],
+    "Avg MW", DIVIDE ( SUM ( 'fact_reading'[value_cmw] ), 100 * COUNTROWS ( 'fact_reading' ) )
+)

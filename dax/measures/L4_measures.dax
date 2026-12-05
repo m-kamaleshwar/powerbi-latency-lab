@@ -1,0 +1,30 @@
+// LEVEL 4 measures: read the daily aggregate instead of the fact table.
+// Averages are weighted by reading_count so partial days stay correct, and
+// the peak comes from the stored maximum because an average cannot recover it.
+
+Total consumption GWh =
+CALCULATE (
+    SUMX ( 'agg_daily', 'agg_daily'[value_mw_avg] * 'agg_daily'[reading_count] ) * 0.05 / 1000,
+    KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" )
+)
+
+Avg consumption MW =
+CALCULATE (
+    DIVIDE (
+        SUMX ( 'agg_daily', 'agg_daily'[value_mw_avg] * 'agg_daily'[reading_count] ),
+        SUM ( 'agg_daily'[reading_count] )
+    ),
+    KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" )
+)
+
+Peak MW = MAX ( 'agg_daily'[value_mw_max] )
+
+Avg MW =
+DIVIDE (
+    SUMX ( 'agg_daily', 'agg_daily'[value_mw_avg] * 'agg_daily'[reading_count] ),
+    SUM ( 'agg_daily'[reading_count] )
+)
+
+GWh prior year = CALCULATE ( [Total consumption GWh], SAMEPERIODLASTYEAR ( 'dim_date'[date] ) )
+
+YoY % = DIVIDE ( [Total consumption GWh] - [GWh prior year], [GWh prior year] )

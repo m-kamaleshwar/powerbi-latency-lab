@@ -1,0 +1,8 @@
+-- question: Average MW by month and series (matrix visual)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'dim_date'[year],
+    'dim_date'[month_name],
+    'dim_series'[series_code],
+    "Avg MW", AVERAGE ( 'fact_reading'[value_mw] )
+)

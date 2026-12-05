@@ -1,0 +1,32 @@
+-- question: Consumption GWh this year vs the same period last year
+-- level 0: no date table, so the comparison is done by parsing text dates and
+-- shifting them by hand. This is the pattern that makes a card visual take
+-- longer than the rest of the page put together.
+DEFINE
+    MEASURE 'level0_naive'[MW Numeric] =
+        SUMX (
+            'level0_naive',
+            VALUE (
+                SUBSTITUTE ( SUBSTITUTE ( 'level0_naive'[value_text], UNICHAR ( 160 ), "" ), ",", "." )
+            )
+        )
+EVALUATE
+SUMMARIZECOLUMNS (
+    'level0_naive'[year_text],
+    "GWh",
+        CALCULATE (
+            [MW Numeric] * 0.05 / 1000,
+            FILTER ( ALL ( 'level0_naive'[series_code] ), 'level0_naive'[series_code] = "CONS_FI" )
+        ),
+    "GWh prior year",
+        VAR ThisYear = VALUE ( SELECTEDVALUE ( 'level0_naive'[year_text] ) )
+        RETURN
+            CALCULATE (
+                [MW Numeric] * 0.05 / 1000,
+                FILTER (
+                    ALL ( 'level0_naive' ),
+                    VALUE ( 'level0_naive'[year_text] ) = ThisYear - 1
+                        && 'level0_naive'[series_code] = "CONS_FI"
+                )
+            )
+)

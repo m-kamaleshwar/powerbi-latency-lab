@@ -1,0 +1,112 @@
+{
+  "_comment": "Edit target_rows / start_date to change the size of the lab dataset.",
+  "target_rows": 3000000,
+  "start_date": "2024-01-01",
+  "interval_minutes": 3,
+  "synthetic_seed": 20261203,
+  "fingrid": {
+    "base_url": "https://data.fingrid.fi/api",
+    "api_key_env": "FINGRID_API_KEY",
+    "page_size": 10000,
+    "min_seconds_between_requests": 2.1,
+    "_note": "Dataset ids and names below were verified against data.fingrid.fi on 2026-12-04. All nine are active 3-minute MW series. Re-check with `python src/fingrid_fetch.py --list` before a long pull.",
+    "datasets": [
+      {
+        "id": 193,
+        "code": "CONS_FI",
+        "name": "Electricity consumption in Finland - real-time data",
+        "unit": "MW"
+      },
+      {
+        "id": 192,
+        "code": "PROD_FI",
+        "name": "Electricity production in Finland - real-time data",
+        "unit": "MW"
+      },
+      {
+        "id": 181,
+        "code": "WIND_FI",
+        "name": "Wind power production - real-time data",
+        "unit": "MW"
+      },
+      {
+        "id": 188,
+        "code": "NUCLEAR_FI",
+        "name": "Nuclear power production - real-time data",
+        "unit": "MW"
+      },
+      {
+        "id": 191,
+        "code": "HYDRO_FI",
+        "name": "Hydro power production - real-time data",
+        "unit": "MW"
+      },
+      {
+        "id": 202,
+        "code": "COGEN_IND",
+        "name": "Industrial cogeneration - real-time data",
+        "unit": "MW"
+      },
+      {
+        "id": 201,
+        "code": "COGEN_DH",
+        "name": "Cogeneration of district heating - real-time data",
+        "unit": "MW"
+      },
+      {
+        "id": 194,
+        "code": "NETIMP_FI",
+        "name": "Net import/export of electricity - real-time data",
+        "unit": "MW"
+      },
+      {
+        "id": 398,
+        "code": "BATTERY_FI",
+        "name": "Battery energy storage systems discharging power - real-time data",
+        "unit": "MW"
+      }
+    ]
+  },
+  "regions": [
+    {
+      "key": 1,
+      "code": "FI-HEL",
+      "name": "Helsinki-Uusimaa",
+      "price_area": "FI",
+      "voltage_level": "400 kV"
+    },
+    {
+      "key": 2,
+      "code": "FI-TKU",
+      "name": "Southwest Finland",
+      "price_area": "FI",
+      "voltage_level": "400 kV"
+    },
+    {
+      "key": 3,
+      "code": "FI-TRE",
+      "name": "Pirkanmaa",
+      "price_area": "FI",
+      "voltage_level": "220 kV"
+    },
+    {
+      "key": 4,
+      "code": "FI-OUL",
+      "name": "North Ostrobothnia",
+      "price_area": "FI",
+      "voltage_level": "400 kV"
+    },
+    {
+      "key": 5,
+      "code": "FI-ROI",
+      "name": "Lapland",
+      "price_area": "FI",
+      "voltage_level": "220 kV"
+    }
+  ],
+  "benchmark": {
+    "iterations": 5,
+    "drop_first": true,
+    "clear_cache_between_runs": true
+  }
+}

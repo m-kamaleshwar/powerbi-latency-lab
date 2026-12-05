@@ -1,0 +1,14 @@
+-- question: Average MW per day for consumption
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        'dim_date'[date],
+        "Avg MW",
+            DIVIDE (
+                SUMX ( 'agg_daily', 'agg_daily'[value_mw_avg] * 'agg_daily'[reading_count] ),
+                SUM ( 'agg_daily'[reading_count] )
+            )
+    ),
+    TREATAS ( { "CONS_FI" }, 'dim_series'[series_code] )
+)
+ORDER BY 'dim_date'[date]

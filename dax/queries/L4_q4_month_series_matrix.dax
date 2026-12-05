@@ -1,0 +1,12 @@
+-- question: Average MW by month and series (matrix visual)
+EVALUATE
+SUMMARIZECOLUMNS (
+    'dim_date'[year],
+    'dim_date'[month_no],
+    'dim_series'[series_key],
+    "Avg MW",
+        DIVIDE (
+            SUMX ( 'agg_daily', 'agg_daily'[value_mw_avg] * 'agg_daily'[reading_count] ),
+            SUM ( 'agg_daily'[reading_count] )
+        )
+)

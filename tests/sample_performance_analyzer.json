@@ -1,0 +1,21 @@
+{
+  "version": "1.1.0",
+  "events": [
+    {"id": 1, "name": "Visual Container Lifecycle", "component": "Visual Container",
+     "start": "2026-12-03T10:00:00.000Z", "end": "2026-12-03T10:00:08.420Z",
+     "metrics": {"visualTitle": "Consumption GWh (card)", "visualId": "a1"}},
+    {"id": 2, "parentId": 1, "name": "Query", "component": "Visual Container",
+     "start": "2026-12-03T10:00:00.100Z", "end": "2026-12-03T10:00:07.900Z",
+     "metrics": {"QueryText": "EVALUATE ROW(\"Total consumption GWh\", ...)"}},
+    {"id": 3, "parentId": 1, "name": "Visual Container Rendering",
+     "start": "2026-12-03T10:00:07.900Z", "end": "2026-12-03T10:00:08.420Z", "metrics": {}},
+    {"id": 4, "name": "Visual Container Lifecycle", "component": "Visual Container",
+     "start": "2026-12-03T10:00:00.000Z", "end": "2026-12-03T10:00:03.250Z",
+     "metrics": {"visualTitle": "Daily load profile (line)", "visualId": "b2"}},
+    {"id": 5, "parentId": 4, "name": "Query",
+     "start": "2026-12-03T10:00:00.050Z", "end": "2026-12-03T10:00:02.600Z",
+     "metrics": {"QueryText": "EVALUATE SUMMARIZECOLUMNS(...)"}},
+    {"id": 6, "parentId": 4, "name": "Visual Container Display",
+     "start": "2026-12-03T10:00:02.600Z", "end": "2026-12-03T10:00:03.250Z", "metrics": {}}
+  ]
+}

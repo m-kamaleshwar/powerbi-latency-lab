@@ -1,0 +1,13 @@
+-- question: Total consumption energy (GWh) for the whole period
+-- level 4: read the daily aggregate, 3 282 rows instead of 3 153 600. The
+-- average is weighted by reading_count so partial days stay correct.
+-- Requires relationships: dim_date[date_key] -> agg_daily[date_key],
+-- dim_series[series_key] -> agg_daily[series_key]
+EVALUATE
+ROW (
+    "Total consumption GWh",
+        CALCULATE (
+            SUMX ( 'agg_daily', 'agg_daily'[value_mw_avg] * 'agg_daily'[reading_count] ) * 0.05 / 1000,
+            KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" )
+        )
+)

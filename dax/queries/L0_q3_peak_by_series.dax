@@ -1,0 +1,12 @@
+-- question: Peak MW by series
+EVALUATE
+SUMMARIZECOLUMNS (
+    'level0_naive'[series_name_long],
+    "Peak MW",
+        MAXX (
+            FILTER ( 'level0_naive', 'level0_naive'[quality_flag] = "FINAL" ),
+            VALUE (
+                SUBSTITUTE ( SUBSTITUTE ( 'level0_naive'[value_text], UNICHAR ( 160 ), "" ), ",", "." )
+            )
+        )
+)

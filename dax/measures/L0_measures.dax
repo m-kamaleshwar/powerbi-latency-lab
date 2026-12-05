@@ -1,0 +1,37 @@
+// LEVEL 0 measures: one flat table, every column text.
+// Each measure repairs the Finnish number format at query time, on every row.
+// That repair is the cost this level exists to demonstrate.
+
+Total consumption GWh =
+SUMX (
+    FILTER ( 'level0_naive', 'level0_naive'[series_code] = "CONS_FI" ),
+    VALUE ( SUBSTITUTE ( SUBSTITUTE ( 'level0_naive'[value_text], UNICHAR ( 160 ), "" ), ",", "." ) )
+) * 0.05 / 1000
+
+Avg consumption MW =
+AVERAGEX (
+    FILTER ( 'level0_naive', 'level0_naive'[series_code] = "CONS_FI" ),
+    VALUE ( SUBSTITUTE ( SUBSTITUTE ( 'level0_naive'[value_text], UNICHAR ( 160 ), "" ), ",", "." ) )
+)
+
+Peak MW =
+MAXX (
+    FILTER ( 'level0_naive', 'level0_naive'[quality_flag] = "FINAL" ),
+    VALUE ( SUBSTITUTE ( SUBSTITUTE ( 'level0_naive'[value_text], UNICHAR ( 160 ), "" ), ",", "." ) )
+)
+
+Avg MW =
+AVERAGEX (
+    'level0_naive',
+    VALUE ( SUBSTITUTE ( SUBSTITUTE ( 'level0_naive'[value_text], UNICHAR ( 160 ), "" ), ",", "." ) )
+)
+
+GWh prior year =
+VAR ThisYear = VALUE ( SELECTEDVALUE ( 'level0_naive'[year_text] ) )
+RETURN
+    CALCULATE (
+        [Total consumption GWh],
+        FILTER ( ALL ( 'level0_naive'[year_text] ), VALUE ( 'level0_naive'[year_text] ) = ThisYear - 1 )
+    )
+
+YoY % = DIVIDE ( [Total consumption GWh] - [GWh prior year], [GWh prior year] )

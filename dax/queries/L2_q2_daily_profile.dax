@@ -1,0 +1,7 @@
+-- question: Average MW per day for consumption
+EVALUATE
+SUMMARIZECOLUMNS (
+    'dim_date'[date],
+    "Avg MW", CALCULATE ( AVERAGE ( 'fact_reading'[value_mw] ), 'dim_series'[series_code] = "CONS_FI" )
+)
+ORDER BY 'dim_date'[date]

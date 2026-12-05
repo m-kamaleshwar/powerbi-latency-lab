@@ -1,0 +1,30 @@
+// LEVEL 3 measures: identical model to level 2, rewritten DAX.
+// SUM on the scaled integer column instead of an iterator over a float,
+// KEEPFILTERS so a dimension filter intersects with the user's slicer
+// rather than overwriting it, one VAR instead of a repeated subexpression.
+
+Total consumption GWh =
+VAR CentiMW =
+    CALCULATE ( SUM ( 'fact_reading'[value_cmw] ), KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" ) )
+RETURN
+    DIVIDE ( CentiMW, 100 ) * 0.05 / 1000
+
+Avg consumption MW =
+VAR CentiMW =
+    CALCULATE ( SUM ( 'fact_reading'[value_cmw] ), KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" ) )
+VAR Readings =
+    CALCULATE ( COUNTROWS ( 'fact_reading' ), KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" ) )
+RETURN
+    DIVIDE ( CentiMW, 100 * Readings )
+
+Peak MW =
+DIVIDE (
+    CALCULATE ( MAX ( 'fact_reading'[value_cmw] ), KEEPFILTERS ( 'dim_quality'[is_final] = TRUE () ) ),
+    100
+)
+
+Avg MW = DIVIDE ( SUM ( 'fact_reading'[value_cmw] ), 100 * COUNTROWS ( 'fact_reading' ) )
+
+GWh prior year = CALCULATE ( [Total consumption GWh], SAMEPERIODLASTYEAR ( 'dim_date'[date] ) )
+
+YoY % = DIVIDE ( [Total consumption GWh] - [GWh prior year], [GWh prior year] )

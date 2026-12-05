@@ -1,0 +1,12 @@
+-- question: Average MW per day for consumption
+-- level 3: the series filter moves out of the measure and into the query
+-- filter via TREATAS, so it is applied once rather than per group.
+EVALUATE
+CALCULATETABLE (
+    SUMMARIZECOLUMNS (
+        'dim_date'[date],
+        "Avg MW", DIVIDE ( SUM ( 'fact_reading'[value_cmw] ), 100 * COUNTROWS ( 'fact_reading' ) )
+    ),
+    TREATAS ( { "CONS_FI" }, 'dim_series'[series_code] )
+)
+ORDER BY 'dim_date'[date]

@@ -1,0 +1,16 @@
+-- question: Consumption GWh this year vs the same period last year
+DEFINE
+    MEASURE 'agg_daily'[GWh] =
+        CALCULATE (
+            SUMX ( 'agg_daily', 'agg_daily'[value_mw_avg] * 'agg_daily'[reading_count] ) * 0.05 / 1000,
+            KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" )
+        )
+    MEASURE 'agg_daily'[GWh PY] =
+        CALCULATE ( [GWh], SAMEPERIODLASTYEAR ( 'dim_date'[date] ) )
+EVALUATE
+SUMMARIZECOLUMNS (
+    'dim_date'[year],
+    "GWh", [GWh],
+    "GWh prior year", [GWh PY],
+    "YoY %", DIVIDE ( [GWh] - [GWh PY], [GWh PY] )
+)

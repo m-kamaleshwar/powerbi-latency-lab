@@ -1,0 +1,7 @@
+-- question: Average MW per day for consumption
+-- level 1: still no date table, so the day has to be derived per row.
+EVALUATE
+SUMMARIZECOLUMNS (
+    "Day", 'level1_typed'[timestamp_utc],
+    "Avg MW", CALCULATE ( AVERAGE ( 'level1_typed'[value_mw] ), 'level1_typed'[series_code] = "CONS_FI" )
+)

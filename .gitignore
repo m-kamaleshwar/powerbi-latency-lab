@@ -1,0 +1,26 @@
+# Generated data: never commit. Rebuild with `python src/generate_dataset.py`.
+data/raw/*
+data/levels/*
+!data/raw/.gitkeep
+!data/levels/.gitkeep
+
+# Power BI working files. The .pbix files are never committed: a level 0 file
+# holding 4.3 million rows is well past GitHub's 100 MB limit, and git cannot
+# diff them. The repo ships the data pipeline, the DAX and the build recipe.
+*.pbix
+*.pbix.bak
+*.pbit
+
+# Performance Analyzer exports land here before parsing
+results/raw/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db

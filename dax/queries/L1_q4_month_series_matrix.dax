@@ -1,0 +1,10 @@
+-- question: Average MW by month and series (matrix visual)
+-- level 1: the month still comes from a row-level calculation on the fact,
+-- which is why level 2 introduces a date dimension.
+EVALUATE
+SUMMARIZECOLUMNS (
+    "Year", YEAR ( 'level1_typed'[timestamp_utc] ),
+    "Month", MONTH ( 'level1_typed'[timestamp_utc] ),
+    'level1_typed'[series_code],
+    "Avg MW", AVERAGE ( 'level1_typed'[value_mw] )
+)

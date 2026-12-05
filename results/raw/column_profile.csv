@@ -1,0 +1,27 @@
+column,distinct_in_sample,share_distinct,avg_text_len,verdict
+reading_id,4500,1.0,32.0,"DROP - unique per row, kills compression"
+row_hash,4500,1.0,16.0,"DROP - unique per row, kills compression"
+value_text,4344,0.9653,7.8,"measure - keep, store as scaled integer"
+end_timestamp_text,500,0.1111,23.0,move to a dimension - high cardinality here
+timestamp_utc_text,500,0.1111,24.0,move to a dimension - high cardinality here
+timestamp_text,500,0.1111,23.0,move to a dimension - high cardinality here
+hour_text,24,0.0053,2.0,keep as dimension attribute
+minute_text,20,0.0044,2.0,keep as dimension attribute
+dataset_id_text,9,0.002,3.0,keep as dimension attribute
+series_name_long,9,0.002,87.9,"DROP - wide free text, no visual uses it"
+ingest_batch_id,9,0.002,21.3,keep as dimension attribute
+series_code,9,0.002,8.3,keep as dimension attribute
+file_name,9,0.002,24.3,keep as dimension attribute
+quality_flag,3,0.0007,6.0,keep as dimension attribute
+comment,3,0.0007,79.7,"DROP - wide free text, no visual uses it"
+weekday_name,2,0.0004,6.0,keep as dimension attribute
+date_text,2,0.0004,10.0,keep as dimension attribute
+year_text,1,0.0002,4.0,keep as dimension attribute
+month_name,1,0.0002,7.0,keep as dimension attribute
+unit,1,0.0002,2.0,keep as dimension attribute
+source_system,1,0.0002,9.0,keep as dimension attribute
+ingested_at_text,1,0.0002,23.0,keep as dimension attribute
+revision_text,1,0.0002,1.0,keep as dimension attribute
+is_forecast_text,1,0.0002,5.0,keep as dimension attribute
+price_area,1,0.0002,2.0,keep as dimension attribute
+country,1,0.0002,7.0,keep as dimension attribute

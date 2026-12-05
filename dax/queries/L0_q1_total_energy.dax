@@ -1,0 +1,14 @@
+-- question: Total consumption energy (GWh) for the whole period
+-- level 0: one flat text table. The measure has to repair the data at query
+-- time: strip the Finnish thousands separator, swap the decimal comma, cast to
+-- a number. Every one of the 3 million rows pays that cost on every refresh.
+EVALUATE
+ROW (
+    "Total consumption GWh",
+        SUMX (
+            FILTER ( 'level0_naive', 'level0_naive'[series_code] = "CONS_FI" ),
+            VALUE (
+                SUBSTITUTE ( SUBSTITUTE ( 'level0_naive'[value_text], UNICHAR ( 160 ), "" ), ",", "." )
+            ) * 0.05 / 1000
+        )
+)

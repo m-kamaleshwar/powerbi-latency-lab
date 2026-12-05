@@ -1,0 +1,16 @@
+-- question: Total consumption energy (GWh) for the whole period
+-- level 3: same model as level 2, rewritten DAX. Three changes:
+--   SUM on the scaled integer column instead of SUMX on a float
+--   KEEPFILTERS so the dimension filter intersects instead of overwriting
+--   the unit conversion applied once to the scalar, not per row
+EVALUATE
+ROW (
+    "Total consumption GWh",
+        VAR CentiMW =
+            CALCULATE (
+                SUM ( 'fact_reading'[value_cmw] ),
+                KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" )
+            )
+        RETURN
+            DIVIDE ( CentiMW, 100 ) * 0.05 / 1000
+)

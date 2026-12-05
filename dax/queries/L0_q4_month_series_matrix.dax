@@ -1,0 +1,16 @@
+-- question: Average MW by month and series (matrix visual)
+-- level 0: month is a text name, so it sorts alphabetically and the visual
+-- needs a sort-by column that does not exist yet.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'level0_naive'[year_text],
+    'level0_naive'[month_name],
+    'level0_naive'[series_code],
+    "Avg MW",
+        AVERAGEX (
+            'level0_naive',
+            VALUE (
+                SUBSTITUTE ( SUBSTITUTE ( 'level0_naive'[value_text], UNICHAR ( 160 ), "" ), ",", "." )
+            )
+        )
+)

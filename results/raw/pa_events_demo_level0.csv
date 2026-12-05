@@ -1,0 +1,7 @@
+source_file,run_label,event_id,parent_id,event_name,component,visual_title,bucket,duration_ms,query_text
+sample_performance_analyzer.json,demo_level0,1,,Visual Container Lifecycle,Visual Container,Consumption GWh (card),render_ms,8420.0,
+sample_performance_analyzer.json,demo_level0,2,1.0,Query,Visual Container,Consumption GWh (card),dax_query_ms,7800.0,"EVALUATE ROW(""Total consumption GWh"", ...)"
+sample_performance_analyzer.json,demo_level0,3,1.0,Visual Container Rendering,,Consumption GWh (card),render_ms,520.0,
+sample_performance_analyzer.json,demo_level0,4,,Visual Container Lifecycle,Visual Container,Daily load profile (line),render_ms,3250.0,
+sample_performance_analyzer.json,demo_level0,5,4.0,Query,,Daily load profile (line),dax_query_ms,2550.0,EVALUATE SUMMARIZECOLUMNS(...)
+sample_performance_analyzer.json,demo_level0,6,4.0,Visual Container Display,,Daily load profile (line),render_ms,650.0,

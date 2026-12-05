@@ -1,0 +1,18 @@
+// LEVEL 2 measures: star schema. Filters land on small dimensions and
+// propagate down one-to-many relationships. dim_date must be marked as a
+// date table on [date], or SAMEPERIODLASTYEAR returns blank.
+
+Total consumption GWh =
+CALCULATE ( SUM ( 'fact_reading'[value_mw] ) * 0.05 / 1000, 'dim_series'[series_code] = "CONS_FI" )
+
+Avg consumption MW =
+CALCULATE ( AVERAGE ( 'fact_reading'[value_mw] ), 'dim_series'[series_code] = "CONS_FI" )
+
+Peak MW =
+CALCULATE ( MAX ( 'fact_reading'[value_mw] ), 'dim_quality'[is_final] = TRUE () )
+
+Avg MW = AVERAGE ( 'fact_reading'[value_mw] )
+
+GWh prior year = CALCULATE ( [Total consumption GWh], SAMEPERIODLASTYEAR ( 'dim_date'[date] ) )
+
+YoY % = DIVIDE ( [Total consumption GWh] - [GWh prior year], [GWh prior year] )

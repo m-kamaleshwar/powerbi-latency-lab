@@ -1,0 +1,8 @@
+-- question: Peak MW by series
+-- The daily aggregate keeps min and max, so the true peak survives
+-- aggregation. Averages alone would not have.
+EVALUATE
+SUMMARIZECOLUMNS (
+    'dim_series'[series_name],
+    "Peak MW", MAX ( 'agg_daily'[value_mw_max] )
+)

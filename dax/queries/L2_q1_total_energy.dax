@@ -1,0 +1,15 @@
+-- question: Total consumption energy (GWh) for the whole period
+-- level 2: star schema. The filter now lands on a 9-row dimension and
+-- propagates to the fact over a one-to-many relationship.
+-- Requires relationships: dim_date[date_key] -> fact_reading[date_key],
+-- dim_time[time_key] -> fact_reading[time_key],
+-- dim_series[series_key] -> fact_reading[series_key],
+-- dim_quality[quality_key] -> fact_reading[quality_key]  (all single direction)
+EVALUATE
+ROW (
+    "Total consumption GWh",
+        CALCULATE (
+            SUMX ( 'fact_reading', 'fact_reading'[value_mw] ) * 0.05 / 1000,
+            'dim_series'[series_code] = "CONS_FI"
+        )
+)

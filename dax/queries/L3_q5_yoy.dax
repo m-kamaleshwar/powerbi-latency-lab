@@ -1,0 +1,21 @@
+-- question: Consumption GWh this year vs the same period last year
+-- level 3: one measure definition reused, variables instead of repeated
+-- CALCULATE, DIVIDE instead of a division that can throw.
+DEFINE
+    MEASURE 'fact_reading'[GWh] =
+        VAR CentiMW =
+            CALCULATE (
+                SUM ( 'fact_reading'[value_cmw] ),
+                KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" )
+            )
+        RETURN
+            DIVIDE ( CentiMW, 100 ) * 0.05 / 1000
+    MEASURE 'fact_reading'[GWh PY] =
+        CALCULATE ( [GWh], SAMEPERIODLASTYEAR ( 'dim_date'[date] ) )
+EVALUATE
+SUMMARIZECOLUMNS (
+    'dim_date'[year],
+    "GWh", [GWh],
+    "GWh prior year", [GWh PY],
+    "YoY %", DIVIDE ( [GWh] - [GWh PY], [GWh PY] )
+)

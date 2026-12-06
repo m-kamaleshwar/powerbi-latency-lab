@@ -1,5 +1,5 @@
 # Fingrid Power BI latency lab
-
+[![ci](https://github.com/m-kamaleshwar/powerbi-latency-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/m-kamaleshwar/powerbi-latency-lab/actions/workflows/ci.yml)
 4.3 million rows of Finnish electricity grid data, one laptop, and five
 versions of the same dashboard. Each version is measured, not guessed.
 

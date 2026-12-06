@@ -90,15 +90,23 @@ def test_dax_queries_are_discoverable():
 
 
 def test_performance_analyzer_parser():
+    """The fixture is a trimmed real export (Level 0, 6 Dec 2026): two visuals,
+    each refreshed cold then warm. Expected values are what Power BI's own
+    Performance Analyzer pane displayed for that recording."""
     from parse_performance_analyzer import flatten
     sample = Path(__file__).parent / "sample_performance_analyzer.json"
     events, visuals = flatten(sample, "test")
-    assert len(events) == 6
-    assert set(visuals["visual_title"]) == {"Consumption GWh (card)",
-                                            "Daily load profile (line)"}
-    card = visuals[visuals.visual_title == "Consumption GWh (card)"].iloc[0]
-    assert card["dax_query_ms"] == pytest.approx(7800, abs=2)
-    assert card["render_ms"] == pytest.approx(520, abs=2)
+    assert len(visuals) == 4                      # 2 visuals x 2 refreshes
+    assert set(visuals["cache"]) == {"cold", "warm"}
+    matrix = visuals[(visuals.visual_title == "Average output by month and series (MW)")
+                     & (visuals.cache == "cold")].iloc[0]
+    assert matrix["total_ms"] == pytest.approx(9931, abs=1)
+    assert matrix["dax_query_ms"] == pytest.approx(9722, abs=1)
+    assert matrix["render_ms"] == pytest.approx(27, abs=1)
+    card_warm = visuals[(visuals.visual_title == "Card") & (visuals.cache == "warm")].iloc[0]
+    assert card_warm["total_ms"] == pytest.approx(3485, abs=1)
+    # the parts never add up to more than the whole
+    assert (visuals.dax_query_ms + visuals.render_ms <= visuals.total_ms + 1).all()
 
 
 def test_report_runs_with_demo_data():

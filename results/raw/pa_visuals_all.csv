@@ -1,3 +1,17 @@
-run_label,visual_title,dax_query_ms,render_ms,other_ms,total_ms
-demo_level0,Consumption GWh (card),7800.0,520.0,0.0,8320.0
-demo_level0,Daily load profile (line),2550.0,650.0,0.0,3200.0
+run_label,refresh,cache,visual_id,visual_title,visual_type,dax_query_ms,render_ms,other_ms,total_ms,page_wall_ms
+level0,1,cold,3663a07654068064c26b,Average output by month and series (MW),pivotTable,9722.0,27.0,182.0,9931.0,9975.0
+level0,1,cold,323129515921d28d51cd,Peak output by series (MW),clusteredBarChart,4969.0,15.0,211.0,5195.0,9975.0
+level0,1,cold,d37f864e60fda6cca3dd,Average consumption by day (MW),lineChart,3369.0,113.0,265.0,3747.0,9975.0
+level0,1,cold,9c98cb0c3a8774ceacd3,Card,cardVisual,3353.0,35.0,185.0,3573.0,9975.0
+level0,1,cold,410a623fdb883b44b658,Year,listSlicer,23.0,48.0,215.0,286.0,9975.0
+level0,1,cold,80343cae5505aa161447,Text box,textbox,0.0,125.0,14.0,139.0,9975.0
+level0,1,cold,d4b317fb924f03cf2fb8,Text box,textbox,0.0,126.0,11.0,137.0,9975.0
+level0,1,cold,4955fe54725df28a3151,Text box,textbox,0.0,123.0,10.0,133.0,9975.0
+level0,2,warm,3663a07654068064c26b,Average output by month and series (MW),pivotTable,9997.0,32.0,63.0,10092.0,10132.0
+level0,2,warm,323129515921d28d51cd,Peak output by series (MW),clusteredBarChart,4607.0,15.0,85.0,4707.0,10132.0
+level0,2,warm,9c98cb0c3a8774ceacd3,Card,cardVisual,3398.0,30.0,57.0,3485.0,10132.0
+level0,2,warm,d37f864e60fda6cca3dd,Average consumption by day (MW),lineChart,2507.0,104.0,112.0,2723.0,10132.0
+level0,2,warm,410a623fdb883b44b658,Year,listSlicer,43.0,35.0,80.0,158.0,10132.0
+level0,2,warm,80343cae5505aa161447,Text box,textbox,0.0,46.0,11.0,57.0,10132.0
+level0,2,warm,d4b317fb924f03cf2fb8,Text box,textbox,0.0,45.0,10.0,55.0,10132.0
+level0,2,warm,4955fe54725df28a3151,Text box,textbox,0.0,43.0,7.0,50.0,10132.0

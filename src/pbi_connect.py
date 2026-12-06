@@ -6,7 +6,8 @@ port, and you can run DAX and DMV queries against the open .pbix from Python.
 That is what turns "the dashboard feels slow" into a number you can repeat.
 
 Windows only. Two client libraries work; install either one:
-    pip install pywin32          # uses the MSOLAP provider Power BI ships with
+    pip install pywin32          # needs the MSOLAP (amd64) OLE DB provider, a separate
+                                 # Microsoft install: learn.microsoft.com/analysis-services/client-libraries
     pip install pyadomd pythonnet  # uses ADOMD.NET
 
     python src/pbi_connect.py            # show detected instances and catalogs
@@ -26,6 +27,9 @@ CLEAR_CACHE_XMLA = (
 )
 
 WORKSPACE_GLOBS = [
+    # Microsoft Store install (the usual one on Windows 11 Home) keeps its
+    # workspaces under the user profile, not under LOCALAPPDATA.
+    r"{userprofile}\Microsoft\Power BI Desktop Store App\AnalysisServicesWorkspaces\*\Data\msmdsrv.port.txt",
     r"{localappdata}\Microsoft\Power BI Desktop\AnalysisServicesWorkspaces\*\Data\msmdsrv.port.txt",
     r"{localappdata}\Microsoft\Power BI Desktop Store App\AnalysisServicesWorkspaces\*\Data\msmdsrv.port.txt",
     r"{localappdata}\Packages\Microsoft.MicrosoftPowerBIDesktop_8wekyb3d8bbwe\LocalCache"
@@ -44,9 +48,10 @@ def find_ports() -> list[int]:
             "Power BI Desktop runs on Windows only. On another OS use --dry-run, "
             "or point --port at a reachable tabular instance.")
     local = os.environ.get("LOCALAPPDATA", "")
+    profile = os.environ.get("USERPROFILE", "")
     ports: list[int] = []
     for pattern in WORKSPACE_GLOBS:
-        for path in glob.glob(pattern.format(localappdata=local)):
+        for path in glob.glob(pattern.format(localappdata=local, userprofile=profile)):
             try:
                 raw = Path(path).read_bytes()
                 text = raw.decode("utf-16-le" if b"\x00" in raw[:8] else "utf-8",
@@ -176,12 +181,12 @@ def clear_cache(client, catalog: str) -> None:
     client.query("EVALUATE ROW(\"warm\", 1)")
 
 
-def timed_query(client, statement: str) -> tuple[float, int]:
-    """Run a DAX statement, drain every row, return (milliseconds, row count)."""
+def timed_query(client, statement: str) -> tuple[float, list]:
+    """Run a DAX statement, drain every row, return (milliseconds, rows)."""
     start = time.perf_counter()
     _, rows = client.query(statement)
     elapsed_ms = (time.perf_counter() - start) * 1000.0
-    return elapsed_ms, len(rows)
+    return elapsed_ms, rows
 
 
 def main() -> None:

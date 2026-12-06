@@ -104,16 +104,66 @@ def flatten(path: Path, label: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         print(f"  {path.name}: no events found, is this a Performance Analyzer export?")
         return events_df, pd.DataFrame()
 
-    leaves = events_df[~events_df["event_id"].isin(events_df["parent_id"].dropna())]
-    use = leaves if leaves["duration_ms"].notna().any() else events_df
-    visuals = (use.pivot_table(index=["run_label", "visual_title"], columns="bucket",
-                               values="duration_ms", aggfunc="sum", fill_value=0.0)
-                  .reset_index())
-    for col in ("dax_query_ms", "render_ms", "other_ms"):
-        if col not in visuals.columns:
-            visuals[col] = 0.0
-    visuals["total_ms"] = visuals[["dax_query_ms", "render_ms", "other_ms"]].sum(axis=1)
-    visuals = visuals.sort_values("total_ms", ascending=False)
+    # A real export is a tree. Each visual refresh has one root event,
+    # "Visual Container Lifecycle", whose length is the Duration Power BI shows.
+    # Under it: Query > Execute Semantic Query > Execute DAX Query (the DAX
+    # time) and Render (the visual display time). Each "Refresh visuals" click
+    # is a UserAction_Refresh; the first one after reopening the file is cold.
+    def root_of(ev: dict) -> dict:
+        seen = set()
+        while ev.get("parentId") in by_id and ev["id"] not in seen:
+            seen.add(ev["id"])
+            ev = by_id[ev["parentId"]]
+        return ev
+
+    refreshes = sorted(_parse_time(e.get("start")) for e in events
+                       if isinstance(e, dict)
+                       and (e.get("metrics") or {}).get("sourceLabel") == "UserAction_Refresh")
+    lifecycles = [e for e in events if isinstance(e, dict)
+                  and e.get("name") == "Visual Container Lifecycle" and e.get("end")]
+    if not lifecycles:
+        return events_df, pd.DataFrame()
+    by_root: dict = {}
+    for ev in events:
+        if isinstance(ev, dict) and ev.get("id"):
+            by_root.setdefault(root_of(ev)["id"], []).append(ev)
+
+    out = []
+    for lc in lifecycles:
+        start = _parse_time(lc["start"])
+        refresh_no = sum(1 for r in refreshes if r is not None and r <= start)
+        desc = by_root.get(lc["id"], [])
+        dax = sum(_duration_ms(e) or 0.0 for e in desc if e.get("name") == "Execute DAX Query")
+        render = sum(_duration_ms(e) or 0.0 for e in desc
+                     if e.get("name") == "Render" and e.get("parentId") == lc["id"])
+        total = _duration_ms(lc) or 0.0
+        m = lc.get("metrics") or {}
+        out.append({
+            "run_label": label,
+            "refresh": refresh_no,
+            "cache": "cold" if refresh_no <= 1 else "warm",
+            "visual_id": m.get("visualId", ""),
+            "visual_title": m.get("visualTitle") or m.get("visualType") or "(unnamed visual)",
+            "visual_type": m.get("visualType", ""),
+            "dax_query_ms": dax,
+            "render_ms": render,
+            "other_ms": max(0.0, total - dax - render),
+            "total_ms": total,
+            "end_ms": _parse_time(lc["end"]),
+            "refresh_start_ms": max([r for r in refreshes if r is not None and r <= start],
+                                    default=start),
+        })
+    visuals = pd.DataFrame(out)
+    # what the user waits for: visuals load in parallel, so the page is done
+    # when the slowest visual finishes, not after the sum of all of them
+    page = (visuals.groupby("refresh")
+                   .apply(lambda g: g["end_ms"].max() - g["refresh_start_ms"].min(),
+                          include_groups=False)
+                   .rename("page_wall_ms"))
+    visuals = (visuals.merge(page, left_on="refresh", right_index=True)
+                      .drop(columns=["end_ms", "refresh_start_ms"])
+                      .sort_values(["refresh", "total_ms"], ascending=[True, False])
+                      .reset_index(drop=True))
     return events_df, visuals
 
 
@@ -140,10 +190,12 @@ def main() -> None:
         events.to_csv(RESULTS_RAW / f"pa_events_{safe}.csv", index=False)
         visuals.to_csv(RESULTS_RAW / f"pa_visuals_{safe}.csv", index=False)
         all_visuals.append(visuals)
-        print(f"  {len(events)} events, {len(visuals)} visuals")
-        print(visuals[["visual_title", "dax_query_ms", "render_ms", "other_ms", "total_ms"]]
-              .round(1).to_string(index=False))
-        print(f"\n  page total: {visuals['total_ms'].sum():,.0f} ms")
+        print(f"  {len(events)} events, {visuals['refresh'].nunique()} refresh(es)")
+        for (n, cache), g in visuals.groupby(["refresh", "cache"]):
+            print(f"\n  refresh {n} ({cache}): page ready after "
+                  f"{g['page_wall_ms'].iloc[0]:,.0f} ms")
+            print(g[["visual_title", "dax_query_ms", "render_ms", "other_ms", "total_ms"]]
+                  .round(0).to_string(index=False))
 
     if all_visuals:
         combined = pd.concat(all_visuals, ignore_index=True)

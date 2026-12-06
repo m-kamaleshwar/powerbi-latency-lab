@@ -136,7 +136,13 @@ def chart_model_size(sizes: pd.DataFrame, theme, dark, note) -> None:
             note, theme, RESULTS_CHARTS / f"chart_03_model_size{_suffix(dark)}.png")
 
 
+def _cold(pa: pd.DataFrame) -> pd.DataFrame:
+    """Performance Analyzer exports hold a cold and a warm refresh; compare cold."""
+    return pa[pa["cache"] == "cold"] if "cache" in pa.columns else pa
+
+
 def chart_pa_breakdown(pa: pd.DataFrame, theme, dark, note) -> None:
+    pa = _cold(pa)
     g = (pa.groupby("run_label")[["dax_query_ms", "render_ms", "other_ms"]]
            .sum().sort_values("dax_query_ms", ascending=False))
     fig, ax = plt.subplots(figsize=(9.5, 0.72 * len(g) + 2.6))
@@ -282,7 +288,7 @@ def main() -> None:
             lines.append(f"| {r['level']} | {human_bytes(r['bytes'])} |")
     if pa is not None:
         lines += ["", "## Performance Analyzer breakdown", "",
-                  pa.groupby("run_label")[["dax_query_ms", "render_ms", "other_ms"]]
+                  _cold(pa).groupby("run_label")[["dax_query_ms", "render_ms", "other_ms"]]
                     .sum().round(0).to_markdown(floatfmt=",.0f")]
 
     out = RESULTS / "latency_summary.md"

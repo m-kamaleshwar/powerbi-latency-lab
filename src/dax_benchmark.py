@@ -134,7 +134,8 @@ def run(args) -> None:
                     except Exception as exc:
                         print(f"    cache clear failed, timings are warm: {exc}")
                 try:
-                    ms, nrows = pbi_connect.timed_query(client, q["statement"])
+                    ms, result = pbi_connect.timed_query(client, q["statement"])
+                    nrows, check = len(result), result_check(result)
                 except Exception as exc:
                     print(f"    run {i}: FAILED {type(exc).__name__}: {str(exc)[:200]}")
                     rows.append({**_meta(q, stamp, label, i), "cache": cache_state,
@@ -142,17 +143,22 @@ def run(args) -> None:
                                  "error": f"{type(exc).__name__}: {str(exc)[:300]}"})
                     continue
                 keep = not (cfg["benchmark"]["drop_first"] and i == 1)
-                print(f"    run {i}: {ms:9.1f} ms  {nrows:>7,} rows"
+                print(f"    run {i}: {ms:9.1f} ms  {nrows:>7,} rows  {check}"
                       f"{'' if keep else '   (warm-up, excluded)'}")
                 rows.append({**_meta(q, stamp, label, i), "cache": cache_state,
                              "duration_ms": round(ms, 2), "result_rows": nrows,
-                             "error": "", "counted": keep})
+                             "result_check": check, "error": "", "counted": keep})
 
         df = pd.DataFrame(rows)
         if "counted" not in df.columns:
             df["counted"] = True
         df["counted"] = df["counted"].fillna(True)
-        df.to_csv(BENCH_CSV, mode="a", header=not BENCH_CSV.exists(), index=False)
+        if BENCH_CSV.exists():
+            # read and rewrite so a new column never misaligns older rows
+            df_all = pd.concat([pd.read_csv(BENCH_CSV), df], ignore_index=True)
+        else:
+            df_all = df
+        df_all.to_csv(BENCH_CSV, index=False)
         print(f"\n  appended {len(df)} rows to {BENCH_CSV.relative_to(BENCH_CSV.parents[2])}")
 
         ok = df[(df.counted) & df.duration_ms.notna()]
@@ -172,6 +178,24 @@ def _meta(q, stamp, label, i) -> dict:
     return {"captured_at": stamp, "run_label": label, "level": q["level"],
             "query_id": q["query_id"], "question_no": q["question_no"],
             "question": q["question"], "iteration": i}
+
+
+def result_check(rows: list) -> str:
+    """A short fingerprint of a query's answer, so every level can be proved
+    to return the same result. One row: its values. Many rows: the row count
+    and the sum of every numeric cell."""
+    if not rows:
+        return "empty"
+    def num(v):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return None
+    if len(rows) == 1:
+        parts = [f"{num(v):,.2f}" if num(v) is not None else str(v) for v in rows[0]]
+        return "= " + " | ".join(parts)
+    total = sum(n for r in rows for n in (num(v) for v in r) if n is not None)
+    return f"sum = {total:,.2f}"
 
 
 def main() -> None:

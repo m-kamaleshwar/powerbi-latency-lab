@@ -1,0 +1,109 @@
+captured_at,run_label,DATABASE_NAME,CUBE_NAME,MEASURE_GROUP_NAME,DIMENSION_NAME,TABLE_ID,TABLE_PARTITIONS_COUNT,HINT_TABLE_TYPE,ROWS_COUNT,RIVIOLATION_COUNT
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$hour text (80),1,AUTOMATIC,27,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$weekday name (82),1,AUTOMATIC,10,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$year text (78),1,AUTOMATIC,6,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$dataset id text (83),1,AUTOMATIC,12,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$month name (79),1,AUTOMATIC,15,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$date text (70),1,AUTOMATIC,1068,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$series code (84),1,AUTOMATIC,12,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$end timestamp text (62),1,AUTOMATIC,509608,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$minute text (81),1,AUTOMATIC,23,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$timestamp text (39),1,AUTOMATIC,509608,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$series name long (85),1,AUTOMATIC,12,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$unit (86),1,AUTOMATIC,4,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$timestamp utc text (54),1,AUTOMATIC,509608,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$quality flag (88),1,AUTOMATIC,6,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$source system (89),1,AUTOMATIC,4,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$ingest batch id (90),1,AUTOMATIC,28,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$ingested at text (91),1,AUTOMATIC,4,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$is forecast text (99),1,AUTOMATIC,4,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$revision text (100),1,AUTOMATIC,4,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$file name (101),1,AUTOMATIC,12,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$value text (87),1,AUTOMATIC,607236,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$comment (103),1,AUTOMATIC,7,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$price area (104),1,AUTOMATIC,4,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$country (105),1,AUTOMATIC,4,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$reading id (38),1,AUTOMATIC,4289264,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$row hash (102),1,AUTOMATIC,4289264,0
+2026-12-06T11:29:27+00:00,smoke,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,level0 naive (12),1,AUTOMATIC,4289261,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$hour text (80),1,AUTOMATIC,27,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$weekday name (82),1,AUTOMATIC,10,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$year text (78),1,AUTOMATIC,6,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$dataset id text (83),1,AUTOMATIC,12,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$month name (79),1,AUTOMATIC,15,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$date text (70),1,AUTOMATIC,1068,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$series code (84),1,AUTOMATIC,12,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$end timestamp text (62),1,AUTOMATIC,509608,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$minute text (81),1,AUTOMATIC,23,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$timestamp text (39),1,AUTOMATIC,509608,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$series name long (85),1,AUTOMATIC,12,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$unit (86),1,AUTOMATIC,4,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$timestamp utc text (54),1,AUTOMATIC,509608,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$quality flag (88),1,AUTOMATIC,6,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$source system (89),1,AUTOMATIC,4,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$ingest batch id (90),1,AUTOMATIC,28,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$ingested at text (91),1,AUTOMATIC,4,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$is forecast text (99),1,AUTOMATIC,4,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$revision text (100),1,AUTOMATIC,4,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$file name (101),1,AUTOMATIC,12,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$value text (87),1,AUTOMATIC,607236,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$comment (103),1,AUTOMATIC,7,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$price area (104),1,AUTOMATIC,4,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$country (105),1,AUTOMATIC,4,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$reading id (38),1,AUTOMATIC,4289264,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$row hash (102),1,AUTOMATIC,4289264,0
+2026-12-06T11:31:56+00:00,smoke2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,level0 naive (12),1,AUTOMATIC,4289261,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$hour text (80),1,AUTOMATIC,27,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$weekday name (82),1,AUTOMATIC,10,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$year text (78),1,AUTOMATIC,6,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$dataset id text (83),1,AUTOMATIC,12,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$month name (79),1,AUTOMATIC,15,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$date text (70),1,AUTOMATIC,1068,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$series code (84),1,AUTOMATIC,12,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$end timestamp text (62),1,AUTOMATIC,509608,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$minute text (81),1,AUTOMATIC,23,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$timestamp text (39),1,AUTOMATIC,509608,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$series name long (85),1,AUTOMATIC,12,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$unit (86),1,AUTOMATIC,4,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$timestamp utc text (54),1,AUTOMATIC,509608,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$quality flag (88),1,AUTOMATIC,6,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$source system (89),1,AUTOMATIC,4,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$ingest batch id (90),1,AUTOMATIC,28,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$ingested at text (91),1,AUTOMATIC,4,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$is forecast text (99),1,AUTOMATIC,4,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$revision text (100),1,AUTOMATIC,4,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$file name (101),1,AUTOMATIC,12,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$value text (87),1,AUTOMATIC,607236,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$comment (103),1,AUTOMATIC,7,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$price area (104),1,AUTOMATIC,4,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$country (105),1,AUTOMATIC,4,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$reading id (38),1,AUTOMATIC,4289264,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$row hash (102),1,AUTOMATIC,4289264,0
+2026-12-06T11:35:36+00:00,L0_run1,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,level0 naive (12),1,AUTOMATIC,4289261,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$hour text (80),1,AUTOMATIC,27,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$weekday name (82),1,AUTOMATIC,10,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$year text (78),1,AUTOMATIC,6,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$dataset id text (83),1,AUTOMATIC,12,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$month name (79),1,AUTOMATIC,15,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$date text (70),1,AUTOMATIC,1068,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$series code (84),1,AUTOMATIC,12,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$end timestamp text (62),1,AUTOMATIC,509608,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$minute text (81),1,AUTOMATIC,23,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$timestamp text (39),1,AUTOMATIC,509608,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$series name long (85),1,AUTOMATIC,12,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$unit (86),1,AUTOMATIC,4,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$timestamp utc text (54),1,AUTOMATIC,509608,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$quality flag (88),1,AUTOMATIC,6,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$source system (89),1,AUTOMATIC,4,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$ingest batch id (90),1,AUTOMATIC,28,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$ingested at text (91),1,AUTOMATIC,4,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$is forecast text (99),1,AUTOMATIC,4,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$revision text (100),1,AUTOMATIC,4,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$file name (101),1,AUTOMATIC,12,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$value text (87),1,AUTOMATIC,607236,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$comment (103),1,AUTOMATIC,7,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$price area (104),1,AUTOMATIC,4,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$country (105),1,AUTOMATIC,4,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$reading id (38),1,AUTOMATIC,4289264,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$row hash (102),1,AUTOMATIC,4289264,0
+2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,level0 naive (12),1,AUTOMATIC,4289261,0

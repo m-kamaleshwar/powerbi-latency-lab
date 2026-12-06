@@ -1,4 +1,4 @@
--- question: Consumption GWh this year vs the same period last year
+-- question: Consumption GWh this year vs last year
 -- level 0: no date table, so the comparison is done by parsing text dates and
 -- shifting them by hand. This is the pattern that makes a card visual take
 -- longer than the rest of the page put together.

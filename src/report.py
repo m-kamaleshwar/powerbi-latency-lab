@@ -14,6 +14,7 @@ Inputs it looks for in results/raw:
 from __future__ import annotations
 
 import argparse
+import re
 import json
 import os
 import sys
@@ -37,7 +38,7 @@ DARK = {"surface": "#191919", "text": "#efefef", "muted": "#9c9c9c", "grid": "#3
         "series": ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b"]}
 
 LEVEL_NAMES = {0: "L0 naive flat CSV", 1: "L1 typed and pruned", 2: "L2 star schema",
-               3: "L3 DAX rewritten", 4: "L4 pre-aggregated"}
+               3: "L3 integer + DAX rewrite", 4: "L4 daily summary table"}
 
 DEMO_NOTE = "PLACEHOLDER NUMBERS, not measured. Replace by running the benchmark yourself."
 
@@ -82,14 +83,15 @@ def chart_total_by_level(summary: pd.DataFrame, theme, dark, note) -> None:
     vals = summary["page_total_ms"].to_numpy()
     bars = ax.barh(labels, vals, height=0.55, color=theme["series"][0])
     ax.invert_yaxis()
-    ax.set_xlabel("milliseconds, sum of five median query times")
+    ax.set_xlabel("milliseconds, sum of five median query times (DAX benchmark, cache cleared)")
     span = vals.max() if len(vals) else 1
     for bar, v, base in zip(bars, vals, [vals[0]] * len(vals)):
         factor = f"  {base / v:,.0f}x faster" if v and base / v >= 1.5 else ""
         ax.text(v + span * 0.012, bar.get_y() + bar.get_height() / 2,
-                f"{v:,.0f} ms{factor}", va="center", color=theme["text"], fontsize=10)
+                f"{v:,.0f} ms{factor}" if v >= 100 else f"{v:,.1f} ms{factor}",
+                va="center", color=theme["text"], fontsize=10)
     ax.set_xlim(0, span * 1.26)
-    _finish(fig, ax, "One page of five visuals, measured at each optimization level",
+    _finish(fig, ax, "Query engine: the same five questions at each level",
             note, theme, RESULTS_CHARTS / f"chart_01_total_by_level{_suffix(dark)}.png")
 
 
@@ -114,7 +116,7 @@ def chart_by_question(med: pd.DataFrame, theme, dark, note) -> None:
     ax.set_xscale("log")
     lo = max(1.0, float(np.nanmin(piv.to_numpy())) * 0.6)
     ax.set_xlim(lo, float(np.nanmax(piv.to_numpy())) * 1.5)
-    ax.set_xlabel("median milliseconds per query, cold cache (log scale)")
+    ax.set_xlabel("median milliseconds per query, cache cleared before each run (log scale)")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.09 - 0.013 * len(piv)),
               ncols=3, fontsize=9.5, labelcolor=theme["text"])
     _finish(fig, ax, "Same five business questions, five model designs",
@@ -127,18 +129,55 @@ def chart_model_size(sizes: pd.DataFrame, theme, dark, note) -> None:
     mb = agg["bytes"] / 1024 / 1024
     bars = ax.barh(agg["level"], mb, height=0.55, color=theme["series"][0])
     ax.invert_yaxis()
-    ax.set_xlabel("megabytes on disk")
+    ax.set_xlabel("megabytes in memory (VertiPaq)")
     for bar, v in zip(bars, mb):
         ax.text(v + mb.max() * 0.012, bar.get_y() + bar.get_height() / 2,
                 f"{v:,.1f} MB", va="center", color=theme["text"], fontsize=10)
     ax.set_xlim(0, mb.max() * 1.2)
-    _finish(fig, ax, "Bytes the model has to scan, per layout",
+    _finish(fig, ax, "Model size inside Power BI, per level",
             note, theme, RESULTS_CHARTS / f"chart_03_model_size{_suffix(dark)}.png")
 
 
 def _cold(pa: pd.DataFrame) -> pd.DataFrame:
     """Performance Analyzer exports hold a cold and a warm refresh; compare cold."""
     return pa[pa["cache"] == "cold"] if "cache" in pa.columns else pa
+
+
+def _level_of(label) -> int | None:
+    m = re.search(r"(\d)", str(label))
+    return int(m.group(1)) if m else None
+
+
+def page_ready(pa: pd.DataFrame) -> pd.DataFrame:
+    """Wall-clock page time per level and refresh: visuals load in parallel, so
+    the page is ready when the slowest finishes, not after the sum of all."""
+    g = (pa.groupby(["run_label", "cache"])["page_wall_ms"].first()
+           .unstack("cache").reset_index())
+    g["level"] = g["run_label"].map(_level_of)
+    return g.dropna(subset=["level"]).sort_values("level")
+
+
+def chart_page_ready(pa: pd.DataFrame, theme, dark, note) -> None:
+    g = page_ready(pa)
+    labels = [LEVEL_NAMES.get(int(lv), f"L{lv}") for lv in g["level"]]
+    y = np.arange(len(g))
+    fig, ax = plt.subplots(figsize=(9.5, 0.8 * len(g) + 2.4))
+    for i, (col, name) in enumerate((("cold", "first refresh after opening"),
+                                     ("warm", "second refresh"))):
+        vals = g[col].to_numpy()
+        ax.barh(y + (i - 0.5) * 0.36, vals, height=0.32, color=theme["series"][i],
+                label=name, edgecolor=theme["surface"], linewidth=2)
+        for yi, v in zip(y, vals):
+            ax.text(v * 1.01, yi + (i - 0.5) * 0.36, f"{v:,.0f} ms", va="center",
+                    color=theme["text"], fontsize=9.5)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels)
+    ax.invert_yaxis()
+    ax.set_xlabel("milliseconds until the last visual is drawn, Power BI Performance Analyzer")
+    ax.set_xlim(0, float(np.nanmax(g[["cold", "warm"]].to_numpy())) * 1.2)
+    ax.legend(loc="lower right", fontsize=9.5, labelcolor=theme["text"])
+    _finish(fig, ax, "What the user waits for: the page, ready",
+            note, theme, RESULTS_CHARTS / f"chart_04_pa_breakdown{_suffix(dark)}.png")
 
 
 def chart_pa_breakdown(pa: pd.DataFrame, theme, dark, note) -> None:
@@ -215,6 +254,26 @@ def provenance_note() -> str:
     return f" Data: SYNTHETIC, {prov.get('rows', 0):,} rows, not real grid behaviour."
 
 
+def _vertipaq_sizes() -> pd.DataFrame | None:
+    """Model size in memory per level, from the engine's own DMVs: the latest
+    real benchmark run of each level (L<level>_run<n>), segments summed."""
+    seg = _read("vertipaq_column_segments.csv")
+    if seg is None or "run_label" not in seg.columns:
+        return None
+    seg = seg[seg["run_label"].astype(str).str.fullmatch(r"L\d_run\d+")]
+    if seg.empty:
+        return None
+    latest = seg.groupby("run_label")["captured_at"].max().reset_index()
+    latest["level"] = latest["run_label"].str[1].astype(int)
+    keep = latest.sort_values("captured_at").groupby("level").tail(1)
+    used = seg[seg["run_label"].isin(keep["run_label"])]
+    out = (used.groupby("run_label")["USED_SIZE"].sum().reset_index(name="bytes")
+               .merge(keep[["run_label", "level"]], on="run_label")
+               .sort_values("level"))
+    out["level"] = out["level"].map(LEVEL_NAMES)
+    return out[["level", "bytes"]]
+
+
 def _read(name: str) -> pd.DataFrame | None:
     path = RESULTS_RAW / name
     if not path.exists():
@@ -235,8 +294,8 @@ def main() -> None:
         bench, pa, sizes = _demo_frames()
         note = DEMO_NOTE + provenance_note()
     else:
-        bench, pa, sizes = _read("dax_benchmark.csv"), _read("pa_visuals_all.csv"), _read("level_sizes.csv")
-        note = "Measured on this machine. Method: docs/measurement-method.md" + provenance_note()
+        bench, pa, sizes = _read("dax_benchmark.csv"), _read("pa_visuals_all.csv"), _vertipaq_sizes()
+        note = "Measured on this machine. Method: docs/measurement-method.md. " + provenance_note()
         if bench is None and pa is None and sizes is None:
             raise SystemExit("Nothing in results/raw yet. Try: python src/report.py --demo")
 
@@ -244,10 +303,17 @@ def main() -> None:
     summary = pd.DataFrame()
     if bench is not None:
         ok = bench.copy()
+        if "run_label" in ok.columns and not args.demo:
+            # real runs only (L<level>_run<n>); smoke tests are excluded
+            ok = ok[ok["run_label"].astype(str).str.fullmatch(r"L\d_run\d+")]
         if "counted" in ok.columns:
             ok = ok[ok["counted"].astype(str).str.lower().isin(["true", "1"])]
         ok = ok[pd.to_numeric(ok["duration_ms"], errors="coerce").notna()]
         ok["duration_ms"] = ok["duration_ms"].astype(float)
+        # one wording per question: the latest run's text wins, so a relabelled
+        # query file does not split one question into two rows
+        latest_text = ok.drop_duplicates("question_no", keep="last").set_index("question_no")["question"]
+        ok["question"] = ok["question_no"].map(latest_text)
         med = (ok.groupby(["level", "question_no", "question"])["duration_ms"]
                  .median().reset_index())
         summary = (med.groupby("level")["duration_ms"].sum()
@@ -263,7 +329,10 @@ def main() -> None:
         if sizes is not None:
             chart_model_size(sizes, theme, dark, note)
         if pa is not None:
-            chart_pa_breakdown(pa, theme, dark, note)
+            if "page_wall_ms" in pa.columns:
+                chart_page_ready(pa, theme, dark, note)
+            else:
+                chart_pa_breakdown(pa, theme, dark, note)
 
     step("Summary table")
     lines = ["# Latency results", "", f"_{note}_", ""]
@@ -271,11 +340,21 @@ def main() -> None:
         med.to_csv(RESULTS / "latency_by_question.csv", index=False)
         summary.to_csv(RESULTS / "latency_summary.csv", index=False)
         base = summary["page_total_ms"].iloc[0]
-        lines += ["## Page total, five visuals", "",
-                  "| Level | Page total | vs level 0 |", "|---|---:|---:|"]
+        if pa is not None and "page_wall_ms" in pa.columns:
+            g = page_ready(pa)
+            b0 = g["cold"].iloc[0]
+            lines += ["## Page ready (Performance Analyzer)", "",
+                      "| Level | First refresh | Second refresh | vs level 0 |",
+                      "|---|---:|---:|---:|"]
+            for _, r in g.iterrows():
+                lines.append(f"| {LEVEL_NAMES.get(int(r['level']))} | {r['cold']:,.0f} ms | "
+                             f"{r['warm']:,.0f} ms | {b0 / r['cold']:,.1f}x |")
+            lines.append("")
+        lines += ["## Query engine, five questions (DAX benchmark)", "",
+                  "| Level | Total | vs level 0 |", "|---|---:|---:|"]
         for _, r in summary.iterrows():
             lines.append(f"| {LEVEL_NAMES.get(r['level'], r['level'])} | "
-                         f"{r['page_total_ms']:,.0f} ms | {base / r['page_total_ms']:,.1f}x |")
+                         f"{r['page_total_ms']:,.1f} ms | {base / r['page_total_ms']:,.0f}x |")
         piv = med.pivot_table(index="question", columns="level",
                               values="duration_ms", aggfunc="median").round(0)
         lines += ["", "## Median ms per question", "",
@@ -283,7 +362,7 @@ def main() -> None:
         print(summary.to_string(index=False))
     if sizes is not None:
         agg = sizes.groupby("level", sort=False)["bytes"].sum().reset_index()
-        lines += ["", "## Bytes on disk", "", "| Level | Size |", "|---|---:|"]
+        lines += ["", "## Model size in memory (VertiPaq)", "", "| Level | Size |", "|---|---:|"]
         for _, r in agg.iterrows():
             lines.append(f"| {r['level']} | {human_bytes(r['bytes'])} |")
     if pa is not None:

@@ -73,3 +73,22 @@ After resampling, consumption reads 81.57 TWh for 2024, 84.39 TWh for 2025,
 and 78.23 TWh for the eleven months of 2026. Finland's actual 2024 consumption
 is near 82 TWh. If a change to this pipeline moves those numbers, something
 has broken.
+
+## The quality flag is synthetic
+
+Fingrid's open data API does not publish a quality flag. The `quality_flag`
+column in `level0_naive.csv` is added by `src/generate_dataset.py` to imitate
+the status column a real source system export usually carries, and it is
+assigned at random: about 80% `FINAL`, 10% `PRELIMINARY`, 10% `ESTIMATED`.
+
+One report question uses it: **peak MW by series counts FINAL readings only**,
+at every level. That makes the peak a peak over a random 80% of the real
+readings, so treat it as a test of the model, not as Finland's actual peak.
+Across all readings the summed peaks are 54,823.46 MW; FINAL only, 54,786.46 MW.
+
+It also caught a real design bug. The first version of the Level 4 aggregates
+was grouped by date and series only, which silently dropped the flag: the
+aggregate would have answered "peak of all readings", faster, instead of the
+question every other level answers. The aggregates are now grouped by quality
+as well, and `src/check_levels.py` proves every level returns Level 0's answers
+before any of them is built in Power BI.

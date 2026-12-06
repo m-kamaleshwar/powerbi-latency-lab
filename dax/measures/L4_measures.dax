@@ -17,7 +17,7 @@ CALCULATE (
     KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" )
 )
 
-Peak MW = MAX ( 'agg_daily'[value_mw_max] )
+Peak MW = CALCULATE ( MAX ( 'agg_daily'[value_mw_max] ), 'dim_quality'[is_final] = TRUE () )
 
 Avg MW =
 DIVIDE (

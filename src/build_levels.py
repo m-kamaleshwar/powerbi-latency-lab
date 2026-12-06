@@ -29,7 +29,8 @@ L0 = DATA_LEVELS / "level0_naive.csv"
 STAR = DATA_LEVELS / "star"
 CHUNK = 400_000
 
-KEEP_L1 = ["timestamp_utc", "series_code", "value_mw", "unit", "quality_flag", "is_forecast"]
+KEEP_L1 = ["timestamp_utc", "date", "year", "month_no", "series_code", "value_mw", "unit",
+           "quality_flag", "is_forecast"]
 
 
 # --------------------------------------------------------------------------- IO
@@ -181,9 +182,16 @@ def level1_and_star(cfg: dict) -> list[dict]:
     parts = []
     with timed("parsed level 0"):
         for chunk in pd.read_csv(L0, dtype=dtypes, chunksize=CHUNK):
+            ts = pd.to_datetime(chunk["timestamp_utc_text"],
+                                format="%Y-%m-%dT%H:%M:%S.%fZ", utc=True)
             out = pd.DataFrame({
-                "timestamp_utc": pd.to_datetime(chunk["timestamp_utc_text"],
-                                                format="%Y-%m-%dT%H:%M:%S.%fZ", utc=True),
+                "timestamp_utc": ts,
+                # Level 0 carried these as text (date_text, year_text, month_name).
+                # Level 1 keeps the information, typed: a real date, numbers for
+                # year and month, so the axis and the month columns sort properly.
+                "date": ts.dt.date,
+                "year": ts.dt.year.astype("int16"),
+                "month_no": ts.dt.month.astype("int8"),
                 "series_code": chunk["series_code"].astype("category"),
                 "value_mw": _parse_fi_number(chunk["value_text"]).astype("float64"),
                 "unit": chunk["unit"].astype("category"),
@@ -224,14 +232,17 @@ def level1_and_star(cfg: dict) -> list[dict]:
         recs.append(_write(d, STAR / name, "level2_star"))
 
     step("Level 4: pre-aggregations")
+    # Group by every column a report question filters on. quality_key is kept
+    # because the peak question counts FINAL readings only; dropping it would
+    # let the aggregate answer a different question, faster.
     agg_hourly = (fact.assign(hour=(fact.time_key // 60).astype("int8"))
-                       .groupby(["date_key", "hour", "series_key"], observed=True)
+                       .groupby(["date_key", "hour", "series_key", "quality_key"], observed=True)
                        .agg(value_mw_avg=("value_mw", "mean"),
                             value_mw_min=("value_mw", "min"),
                             value_mw_max=("value_mw", "max"),
                             reading_count=("value_mw", "size"))
                        .reset_index())
-    agg_daily = (fact.groupby(["date_key", "series_key"], observed=True)
+    agg_daily = (fact.groupby(["date_key", "series_key", "quality_key"], observed=True)
                       .agg(value_mw_avg=("value_mw", "mean"),
                            value_mw_min=("value_mw", "min"),
                            value_mw_max=("value_mw", "max"),

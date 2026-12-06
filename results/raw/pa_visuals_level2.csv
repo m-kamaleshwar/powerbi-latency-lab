@@ -1,0 +1,17 @@
+run_label,refresh,cache,visual_id,visual_title,visual_type,dax_query_ms,render_ms,other_ms,total_ms,page_wall_ms
+level2,1,cold,3663a07654068064c26b,Average output by month and series (MW),pivotTable,25.0,130.0,160.0,315.0,364.0
+level2,1,cold,9c98cb0c3a8774ceacd3,Card,cardVisual,24.0,109.0,158.0,291.0,364.0
+level2,1,cold,410a623fdb883b44b658,Year,listSlicer,22.0,99.0,162.0,283.0,364.0
+level2,1,cold,323129515921d28d51cd,Peak output by series (MW),clusteredBarChart,22.0,61.0,195.0,278.0,364.0
+level2,1,cold,d37f864e60fda6cca3dd,Average consumption by day (MW),lineChart,22.0,55.0,199.0,276.0,364.0
+level2,1,cold,80343cae5505aa161447,Text box,textbox,0.0,98.0,15.0,113.0,364.0
+level2,1,cold,d4b317fb924f03cf2fb8,Text box,textbox,0.0,99.0,14.0,113.0,364.0
+level2,1,cold,4955fe54725df28a3151,Text box,textbox,0.0,97.0,10.0,107.0,364.0
+level2,2,warm,3663a07654068064c26b,Average output by month and series (MW),pivotTable,13.0,140.0,73.0,226.0,259.0
+level2,2,warm,9c98cb0c3a8774ceacd3,Card,cardVisual,12.0,108.0,71.0,191.0,259.0
+level2,2,warm,410a623fdb883b44b658,Year,listSlicer,7.0,85.0,77.0,169.0,259.0
+level2,2,warm,323129515921d28d51cd,Peak output by series (MW),clusteredBarChart,11.0,55.0,93.0,159.0,259.0
+level2,2,warm,d37f864e60fda6cca3dd,Average consumption by day (MW),lineChart,12.0,46.0,101.0,159.0,259.0
+level2,2,warm,80343cae5505aa161447,Text box,textbox,0.0,42.0,9.0,51.0,259.0
+level2,2,warm,d4b317fb924f03cf2fb8,Text box,textbox,0.0,41.0,8.0,49.0,259.0
+level2,2,warm,4955fe54725df28a3151,Text box,textbox,0.0,40.0,6.0,46.0,259.0

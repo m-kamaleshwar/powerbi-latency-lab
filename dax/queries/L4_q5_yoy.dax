@@ -1,4 +1,8 @@
--- question: Consumption GWh this year vs the same period last year
+-- question: Consumption GWh this year vs last year
+-- level 4: read the daily aggregate (about 27,000 rows) instead of the fact
+-- (4.3 million). Energy is rebuilt as average x reading count.
+-- Benchmark definition, identical at every level: the WHOLE previous year
+-- (see L2_q5). The report card uses SAMEPERIODLASTYEAR, as at level 2.
 DEFINE
     MEASURE 'agg_daily'[GWh] =
         CALCULATE (
@@ -6,11 +10,11 @@ DEFINE
             KEEPFILTERS ( 'dim_series'[series_code] = "CONS_FI" )
         )
     MEASURE 'agg_daily'[GWh PY] =
-        CALCULATE ( [GWh], SAMEPERIODLASTYEAR ( 'dim_date'[date] ) )
+        VAR ThisYear = SELECTEDVALUE ( 'dim_date'[year] )
+        RETURN CALCULATE ( [GWh], REMOVEFILTERS ( 'dim_date' ), 'dim_date'[year] = ThisYear - 1 )
 EVALUATE
 SUMMARIZECOLUMNS (
     'dim_date'[year],
     "GWh", [GWh],
-    "GWh prior year", [GWh PY],
-    "YoY %", DIVIDE ( [GWh] - [GWh PY], [GWh PY] )
+    "GWh prior year", [GWh PY]
 )

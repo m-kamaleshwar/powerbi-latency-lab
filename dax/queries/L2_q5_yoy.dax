@@ -1,13 +1,19 @@
--- question: Consumption GWh this year vs the same period last year
--- level 2: a real date dimension, so SAMEPERIODLASTYEAR works. Mark dim_date
--- as a date table on [date] in Power BI Desktop or this returns blank.
+-- question: Consumption GWh this year vs last year
+-- Benchmark definition, identical at every level: the WHOLE previous year, so
+-- each level answers the same question and the timings compare fairly.
+-- The report card from level 2 on uses SAMEPERIODLASTYEAR instead (see
+-- dax/measures/L2_measures.dax): for a part year like 2026 that is the honest
+-- comparison. The two only differ for the last, incomplete year.
 DEFINE
     MEASURE 'fact_reading'[GWh] =
         CALCULATE ( SUM ( 'fact_reading'[value_mw] ) * 0.05 / 1000,
             'dim_series'[series_code] = "CONS_FI" )
+    MEASURE 'fact_reading'[GWh PY] =
+        VAR ThisYear = SELECTEDVALUE ( 'dim_date'[year] )
+        RETURN CALCULATE ( [GWh], REMOVEFILTERS ( 'dim_date' ), 'dim_date'[year] = ThisYear - 1 )
 EVALUATE
 SUMMARIZECOLUMNS (
     'dim_date'[year],
     "GWh", [GWh],
-    "GWh prior year", CALCULATE ( [GWh], SAMEPERIODLASTYEAR ( 'dim_date'[date] ) )
+    "GWh prior year", [GWh PY]
 )

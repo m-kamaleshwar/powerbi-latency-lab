@@ -1,26 +1,26 @@
 level,question_no,question,duration_ms
-0,1,Total consumption energy (GWh) for the whole period,7956.0
-0,2,Average MW per day for consumption,4182.0
-0,3,Peak MW by series,3672.0
-0,4,Average MW by month and series (matrix visual),5304.0
-0,5,Consumption GWh this year vs the same period last year,11628.0
-1,1,Total consumption energy (GWh) for the whole period,999.6
-1,2,Average MW per day for consumption,734.4000000000001
-1,3,Peak MW by series,550.8
-1,4,Average MW by month and series (matrix visual),918.0
-1,5,Consumption GWh this year vs the same period last year,2142.0
-2,1,Total consumption energy (GWh) for the whole period,214.2
-2,2,Average MW per day for consumption,168.3
-2,3,Peak MW by series,122.4
-2,4,Average MW by month and series (matrix visual),244.8
-2,5,Consumption GWh this year vs the same period last year,387.6
-3,1,Total consumption energy (GWh) for the whole period,96.9
-3,2,Average MW per day for consumption,71.4
-3,3,Peak MW by series,48.96
-3,4,Average MW by month and series (matrix visual),112.2
-3,5,Consumption GWh this year vs the same period last year,153.0
-4,1,Total consumption energy (GWh) for the whole period,22.44
-4,2,Average MW per day for consumption,15.3
-4,3,Peak MW by series,11.22
-4,4,Average MW by month and series (matrix visual),26.52
-4,5,Consumption GWh this year vs the same period last year,34.68
+0,1,Total consumption energy (GWh) for the whole period,1043.38
+0,2,Average MW per day for consumption,1096.6550000000002
+0,3,Peak MW by series,3273.28
+0,4,Average MW by month and series (matrix visual),4176.865
+0,5,Consumption GWh this year vs last year,1834.15
+1,1,Total consumption energy (GWh) for the whole period,5.395
+1,2,Average MW per day for consumption,12.65
+1,3,Peak MW by series,7.09
+1,4,Average MW by month and series (matrix visual),12.565000000000001
+1,5,Consumption GWh this year vs last year,10.92
+2,1,Total consumption energy (GWh) for the whole period,5.92
+2,2,Average MW per day for consumption,13.899999999999999
+2,3,Peak MW by series,8.225000000000001
+2,4,Average MW by month and series (matrix visual),25.11
+2,5,Consumption GWh this year vs last year,16.814999999999998
+3,1,Total consumption energy (GWh) for the whole period,6.12
+3,2,Average MW per day for consumption,15.235
+3,3,Peak MW by series,8.01
+3,4,Average MW by month and series (matrix visual),16.545
+3,5,Consumption GWh this year vs last year,16.049999999999997
+4,1,Total consumption energy (GWh) for the whole period,6.365
+4,2,Average MW per day for consumption,13.565000000000001
+4,3,Peak MW by series,8.815
+4,4,Average MW by month and series (matrix visual),12.075
+4,5,Consumption GWh this year vs last year,11.52

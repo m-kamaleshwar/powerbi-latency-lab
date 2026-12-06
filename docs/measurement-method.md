@@ -19,12 +19,25 @@ drains every row, and times the round trip. It repeats five times. It is blind
 to rendering.
 
 Both are reported. The gap between them is itself worth showing: at level 0 the
-query dominates and rendering is noise, and by level 4 rendering is most of what
-is left, which is the signal to stop optimizing the model.
+query is almost the whole wait, and from level 1 on the queries take
+milliseconds and drawing the visuals is most of what is left, which is the
+signal to stop optimizing the model.
+
+Performance Analyzer reports per visual. Visuals load in parallel, so the page
+figure used here is wall clock: from the Refresh click until the last visual is
+drawn, for the first and the second refresh after opening the file. The first
+refresh is not a fully cold cache (opening the file already drew the page once),
+but it is measured the same way at every level.
+
+**The control.** Every recording includes three text boxes that query no data.
+Their time depends only on how busy the laptop is. A recording is accepted only
+when the text boxes take roughly 110 to 160 ms on the first refresh and about
+50 ms on the second; otherwise it is redone. Several recordings were rejected
+this way (see `results/latency_summary.md` and the README).
 
 ## The rules the scripted benchmark follows
 
-- **Cold cache by default.** Before each run the storage-engine cache is dropped
+- **Cache cleared before every run.** Before each run the storage-engine cache is dropped
   with an XMLA `ClearCache`, then a trivial query warms the formula engine. Without
   this, run two onwards reads a cached result and every level looks instant.
 - **Five iterations, first one discarded.** The first run after opening a file
@@ -36,9 +49,11 @@ is left, which is the signal to stop optimizing the model.
   measures and does not pretend to separate storage-engine from formula-engine
   time. For that split, run the same query in DAX Studio with Server Timings on.
   The repo prints the query id so the two line up.
-- **Every level answers the same five questions.** Same grain, same filters,
-  same result. A faster number that answers an easier question is not an
-  optimization.
+- **Every level answers the same five questions, provably.** Same grain, same
+  filters, same result. Each run records a fingerprint of the answer (the
+  measure values), and `src/check_levels.py` computes the expected answers from
+  the data itself and checks them against level 0's DAX. A faster number that
+  answers an easier question is not an optimization.
 
 ## Model size
 
@@ -57,7 +72,7 @@ to put on screen first, before any DAX, because it predicts the result.
 - **Hardware.** Everything is single machine, so cores and memory bandwidth
   matter. Record yours. The repo asks for it in the results table.
 - **Power BI Desktop version.** The engine changes. Record the version.
-- **Row count.** Three million rows on a laptop is the interesting middle: big
+- **Row count.** 4.3 million rows on a laptop is the interesting middle: big
   enough that bad modelling hurts, small enough that good modelling makes it
   disappear. At thirty thousand rows none of this is measurable. At three
   hundred million, import mode on a laptop is the wrong tool.

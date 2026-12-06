@@ -1,8 +1,9 @@
 -- question: Total consumption energy (GWh) for the whole period
--- level 3: same model as level 2, rewritten DAX. Three changes:
---   SUM on the scaled integer column instead of SUMX on a float
---   KEEPFILTERS so the dimension filter intersects instead of overwriting
---   the unit conversion applied once to the scalar, not per row
+-- level 3: the value is stored as a whole number (MW x 100) instead of a
+-- decimal, and the DAX is rewritten: SUM instead of SUMX, the unit conversion
+-- applied once to the total rather than per row. KEEPFILTERS changes meaning
+-- (the series filter intersects with a slicer instead of replacing it), not
+-- speed.
 EVALUATE
 ROW (
     "Total consumption GWh",

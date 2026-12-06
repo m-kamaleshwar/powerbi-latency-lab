@@ -107,3 +107,376 @@ captured_at,run_label,DATABASE_NAME,CUBE_NAME,MEASURE_GROUP_NAME,DIMENSION_NAME,
 2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$reading id (38),1,AUTOMATIC,4289264,0
 2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,H$level0 naive (12)$row hash (102),1,AUTOMATIC,4289264,0
 2026-12-06T11:36:47+00:00,L0_run2,bf6a882d-a4de-4e79-beb8-f9d35d53655b,Model,level0_naive,level0_naive,level0 naive (12),1,AUTOMATIC,4289261,0
+2026-12-06T13:14:48+00:00,L1_run1,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$year (4869),1,AUTOMATIC,6,0
+2026-12-06T13:14:48+00:00,L1_run1,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$date (4868),1,AUTOMATIC,1068,0
+2026-12-06T13:14:48+00:00,L1_run1,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$series code (84),1,AUTOMATIC,12,0
+2026-12-06T13:14:48+00:00,L1_run1,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$unit (86),1,AUTOMATIC,4,0
+2026-12-06T13:14:48+00:00,L1_run1,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$quality flag (88),1,AUTOMATIC,6,0
+2026-12-06T13:14:48+00:00,L1_run1,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$month no (4870),1,AUTOMATIC,15,0
+2026-12-06T13:14:48+00:00,L1_run1,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$is forecast (4872),1,AUTOMATIC,4,0
+2026-12-06T13:14:48+00:00,L1_run1,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$value mw (4871),1,AUTOMATIC,607235,0
+2026-12-06T13:14:48+00:00,L1_run1,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$timestamp utc (4867),1,AUTOMATIC,509608,0
+2026-12-06T13:14:48+00:00,L1_run1,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,level0 naive (12),1,AUTOMATIC,4289261,0
+2026-12-06T13:14:57+00:00,L1_run2,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$year (4869),1,AUTOMATIC,6,0
+2026-12-06T13:14:57+00:00,L1_run2,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$date (4868),1,AUTOMATIC,1068,0
+2026-12-06T13:14:57+00:00,L1_run2,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$series code (84),1,AUTOMATIC,12,0
+2026-12-06T13:14:57+00:00,L1_run2,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$unit (86),1,AUTOMATIC,4,0
+2026-12-06T13:14:57+00:00,L1_run2,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$quality flag (88),1,AUTOMATIC,6,0
+2026-12-06T13:14:57+00:00,L1_run2,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$month no (4870),1,AUTOMATIC,15,0
+2026-12-06T13:14:57+00:00,L1_run2,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$is forecast (4872),1,AUTOMATIC,4,0
+2026-12-06T13:14:57+00:00,L1_run2,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$value mw (4871),1,AUTOMATIC,607235,0
+2026-12-06T13:14:57+00:00,L1_run2,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,H$level0 naive (12)$timestamp utc (4867),1,AUTOMATIC,509608,0
+2026-12-06T13:14:57+00:00,L1_run2,a044fb9e-6e74-4dfa-8ed7-f7009d05b722,Model,level1_typed,level1_typed,level0 naive (12),1,AUTOMATIC,4289261,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,H$fact reading (5120)$date key (5123),1,AUTOMATIC,1068,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,H$fact reading (5120)$time key (5124),1,AUTOMATIC,483,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,H$fact reading (5120)$series key (5125),1,AUTOMATIC,12,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,H$fact reading (5120)$quality key (5126),1,AUTOMATIC,6,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$hour (5297),1,AUTOMATIC,27,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$minute (5298),1,AUTOMATIC,23,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$time key (5295),1,AUTOMATIC,483,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$time label (5296),1,AUTOMATIC,483,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,H$fact reading (5120)$value mw (5127),1,AUTOMATIC,607235,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$date (5540),1,AUTOMATIC,1068,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$iso week (5546),1,AUTOMATIC,55,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$weekday name (5548),1,AUTOMATIC,10,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$weekday no (5547),1,AUTOMATIC,10,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$holiday name (5551),1,AUTOMATIC,19,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$is holiday (5552),1,AUTOMATIC,5,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$quarter hour (5299),1,AUTOMATIC,99,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$is weekend (5549),1,AUTOMATIC,5,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$season (5550),1,AUTOMATIC,7,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$date key (5539),1,AUTOMATIC,1068,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$year (5541),1,AUTOMATIC,6,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$quarter (5542),1,AUTOMATIC,7,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$month name (5544),1,AUTOMATIC,15,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$month no (5543),1,AUTOMATIC,15,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$year month (5545),1,AUTOMATIC,38,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_quality,dim_quality,H$dim quality (6316)$quality key (6319),1,AUTOMATIC,6,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$dataset id (6011),1,AUTOMATIC,12,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_quality,dim_quality,H$dim quality (6316)$is final (6321),1,AUTOMATIC,5,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$series key (6008),1,AUTOMATIC,12,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_quality,dim_quality,H$dim quality (6316)$quality flag (6320),1,AUTOMATIC,6,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$fuel type (6014),1,AUTOMATIC,12,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$is production (6016),1,AUTOMATIC,5,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$is renewable (6015),1,AUTOMATIC,5,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$day part (5301),1,AUTOMATIC,7,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$series name (6010),1,AUTOMATIC,12,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$series code (6009),1,AUTOMATIC,12,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$category (6013),1,AUTOMATIC,7,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$is peak hour (5300),1,AUTOMATIC,5,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$unit (6012),1,AUTOMATIC,4,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,fact reading (5120),1,AUTOMATIC,4289261,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,dim time (5292),1,AUTOMATIC,480,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,dim date (5536),1,AUTOMATIC,1065,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,dim series (6005),1,AUTOMATIC,9,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_quality,dim_quality,dim quality (6316),1,AUTOMATIC,3,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected cc8d015b ba22 4664 a1d2 93b41f2cb1a1 (5988),1,AUTOMATIC,1068,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 57c9538b ecf5 4423 a1e9 19e34fe9216c (6416),1,AUTOMATIC,6,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected bb592161 3358 4fdd b613 0e99871f58f7 (6283),1,AUTOMATIC,12,0
+2026-12-06T14:54:47+00:00,L2_run1,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 59186b4e 0bf5 452b b934 ca3da0f28401 (5519),1,AUTOMATIC,483,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,H$fact reading (5120)$date key (5123),1,AUTOMATIC,1068,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,H$fact reading (5120)$time key (5124),1,AUTOMATIC,483,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,H$fact reading (5120)$series key (5125),1,AUTOMATIC,12,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,H$fact reading (5120)$quality key (5126),1,AUTOMATIC,6,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$hour (5297),1,AUTOMATIC,27,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$minute (5298),1,AUTOMATIC,23,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$time key (5295),1,AUTOMATIC,483,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$time label (5296),1,AUTOMATIC,483,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,H$fact reading (5120)$value mw (5127),1,AUTOMATIC,607235,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$date (5540),1,AUTOMATIC,1068,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$iso week (5546),1,AUTOMATIC,55,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$weekday name (5548),1,AUTOMATIC,10,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$weekday no (5547),1,AUTOMATIC,10,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$holiday name (5551),1,AUTOMATIC,19,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$is holiday (5552),1,AUTOMATIC,5,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$quarter hour (5299),1,AUTOMATIC,99,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$is weekend (5549),1,AUTOMATIC,5,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$season (5550),1,AUTOMATIC,7,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$date key (5539),1,AUTOMATIC,1068,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$year (5541),1,AUTOMATIC,6,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$quarter (5542),1,AUTOMATIC,7,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$month name (5544),1,AUTOMATIC,15,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$month no (5543),1,AUTOMATIC,15,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,H$dim date (5536)$year month (5545),1,AUTOMATIC,38,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_quality,dim_quality,H$dim quality (6316)$quality key (6319),1,AUTOMATIC,6,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$dataset id (6011),1,AUTOMATIC,12,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_quality,dim_quality,H$dim quality (6316)$is final (6321),1,AUTOMATIC,5,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$series key (6008),1,AUTOMATIC,12,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_quality,dim_quality,H$dim quality (6316)$quality flag (6320),1,AUTOMATIC,6,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$fuel type (6014),1,AUTOMATIC,12,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$is production (6016),1,AUTOMATIC,5,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$is renewable (6015),1,AUTOMATIC,5,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$day part (5301),1,AUTOMATIC,7,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$series name (6010),1,AUTOMATIC,12,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$series code (6009),1,AUTOMATIC,12,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$category (6013),1,AUTOMATIC,7,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,H$dim time (5292)$is peak hour (5300),1,AUTOMATIC,5,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,H$dim series (6005)$unit (6012),1,AUTOMATIC,4,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,fact reading (5120),1,AUTOMATIC,4289261,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_time,dim_time,dim time (5292),1,AUTOMATIC,480,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_date,dim_date,dim date (5536),1,AUTOMATIC,1065,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_series,dim_series,dim series (6005),1,AUTOMATIC,9,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,dim_quality,dim_quality,dim quality (6316),1,AUTOMATIC,3,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected cc8d015b ba22 4664 a1d2 93b41f2cb1a1 (5988),1,AUTOMATIC,1068,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 57c9538b ecf5 4423 a1e9 19e34fe9216c (6416),1,AUTOMATIC,6,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected bb592161 3358 4fdd b613 0e99871f58f7 (6283),1,AUTOMATIC,12,0
+2026-12-06T14:54:54+00:00,L2_run2,8cb4bb7d-7edf-43b4-b1c5-80441d9397f7,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 59186b4e 0bf5 452b b934 ca3da0f28401 (5519),1,AUTOMATIC,483,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_quality,dim_quality,H$dim quality (6316)$quality key (6319),1,AUTOMATIC,6,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_quality,dim_quality,H$dim quality (6316)$is final (6321),1,AUTOMATIC,5,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_quality,dim_quality,H$dim quality (6316)$quality flag (6320),1,AUTOMATIC,6,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$date key (5123),1,AUTOMATIC,1068,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$time key (5295),1,AUTOMATIC,483,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$hour (5297),1,AUTOMATIC,27,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$time label (5296),1,AUTOMATIC,483,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$quarter hour (5299),1,AUTOMATIC,99,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$minute (5298),1,AUTOMATIC,23,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$is peak hour (5300),1,AUTOMATIC,5,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$day part (5301),1,AUTOMATIC,7,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$time key (5124),1,AUTOMATIC,483,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$quality key (5126),1,AUTOMATIC,6,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$series key (5125),1,AUTOMATIC,12,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$value mw (5127),1,AUTOMATIC,607235,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$value cmw (6501),1,AUTOMATIC,607235,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$series key (6008),1,AUTOMATIC,12,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$series code (6009),1,AUTOMATIC,12,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$quarter (5542),1,AUTOMATIC,7,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$date (5540),1,AUTOMATIC,1068,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$is production (6016),1,AUTOMATIC,5,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$iso week (5546),1,AUTOMATIC,55,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$unit (6012),1,AUTOMATIC,4,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$category (6013),1,AUTOMATIC,7,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$date key (5539),1,AUTOMATIC,1068,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$month name (5544),1,AUTOMATIC,15,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$is renewable (6015),1,AUTOMATIC,5,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$month no (5543),1,AUTOMATIC,15,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$year month (5545),1,AUTOMATIC,38,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$fuel type (6014),1,AUTOMATIC,12,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$year (5541),1,AUTOMATIC,6,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$series name (6010),1,AUTOMATIC,12,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$dataset id (6011),1,AUTOMATIC,12,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$is weekend (5549),1,AUTOMATIC,5,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$holiday name (5551),1,AUTOMATIC,19,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$is holiday (5552),1,AUTOMATIC,5,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$weekday no (5547),1,AUTOMATIC,10,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$season (5550),1,AUTOMATIC,7,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$weekday name (5548),1,AUTOMATIC,10,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,fact reading (5120),1,AUTOMATIC,4289261,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,dim time (5292),1,AUTOMATIC,480,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,dim date (5536),1,AUTOMATIC,1065,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,dim series (6005),1,AUTOMATIC,9,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_quality,dim_quality,dim quality (6316),1,AUTOMATIC,3,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 57c9538b ecf5 4423 a1e9 19e34fe9216c (6416),1,AUTOMATIC,6,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 59186b4e 0bf5 452b b934 ca3da0f28401 (5519),1,AUTOMATIC,483,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected bb592161 3358 4fdd b613 0e99871f58f7 (6283),1,AUTOMATIC,12,0
+2026-12-06T15:55:25+00:00,L3_run1,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected cc8d015b ba22 4664 a1d2 93b41f2cb1a1 (5988),1,AUTOMATIC,1068,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_quality,dim_quality,H$dim quality (6316)$quality key (6319),1,AUTOMATIC,6,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_quality,dim_quality,H$dim quality (6316)$is final (6321),1,AUTOMATIC,5,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_quality,dim_quality,H$dim quality (6316)$quality flag (6320),1,AUTOMATIC,6,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$date key (5123),1,AUTOMATIC,1068,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$time key (5295),1,AUTOMATIC,483,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$hour (5297),1,AUTOMATIC,27,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$time label (5296),1,AUTOMATIC,483,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$quarter hour (5299),1,AUTOMATIC,99,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$minute (5298),1,AUTOMATIC,23,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$is peak hour (5300),1,AUTOMATIC,5,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,H$dim time (5292)$day part (5301),1,AUTOMATIC,7,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$time key (5124),1,AUTOMATIC,483,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$quality key (5126),1,AUTOMATIC,6,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$series key (5125),1,AUTOMATIC,12,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$value mw (5127),1,AUTOMATIC,607235,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,H$fact reading (5120)$value cmw (6501),1,AUTOMATIC,607235,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$series key (6008),1,AUTOMATIC,12,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$series code (6009),1,AUTOMATIC,12,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$quarter (5542),1,AUTOMATIC,7,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$date (5540),1,AUTOMATIC,1068,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$is production (6016),1,AUTOMATIC,5,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$iso week (5546),1,AUTOMATIC,55,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$unit (6012),1,AUTOMATIC,4,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$category (6013),1,AUTOMATIC,7,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$date key (5539),1,AUTOMATIC,1068,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$month name (5544),1,AUTOMATIC,15,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$is renewable (6015),1,AUTOMATIC,5,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$month no (5543),1,AUTOMATIC,15,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$year month (5545),1,AUTOMATIC,38,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$fuel type (6014),1,AUTOMATIC,12,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$year (5541),1,AUTOMATIC,6,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$series name (6010),1,AUTOMATIC,12,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,H$dim series (6005)$dataset id (6011),1,AUTOMATIC,12,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$is weekend (5549),1,AUTOMATIC,5,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$holiday name (5551),1,AUTOMATIC,19,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$is holiday (5552),1,AUTOMATIC,5,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$weekday no (5547),1,AUTOMATIC,10,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$season (5550),1,AUTOMATIC,7,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,H$dim date (5536)$weekday name (5548),1,AUTOMATIC,10,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,fact reading (5120),1,AUTOMATIC,4289261,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_time,dim_time,dim time (5292),1,AUTOMATIC,480,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_date,dim_date,dim date (5536),1,AUTOMATIC,1065,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_series,dim_series,dim series (6005),1,AUTOMATIC,9,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,dim_quality,dim_quality,dim quality (6316),1,AUTOMATIC,3,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 57c9538b ecf5 4423 a1e9 19e34fe9216c (6416),1,AUTOMATIC,6,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 59186b4e 0bf5 452b b934 ca3da0f28401 (5519),1,AUTOMATIC,483,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected bb592161 3358 4fdd b613 0e99871f58f7 (6283),1,AUTOMATIC,12,0
+2026-12-06T15:55:30+00:00,L3_run2,1ec9eb66-996e-47d4-b14b-ac4cbd24e38e,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected cc8d015b ba22 4664 a1d2 93b41f2cb1a1 (5988),1,AUTOMATIC,1068,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_time,dim_time,H$dim time (5292)$time label (5296),1,AUTOMATIC,483,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_time,dim_time,H$dim time (5292)$time key (5295),1,AUTOMATIC,483,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_quality,dim_quality,H$dim quality (6316)$quality key (6319),1,AUTOMATIC,6,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_time,dim_time,H$dim time (5292)$hour (5297),1,AUTOMATIC,27,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_time,dim_time,H$dim time (5292)$quarter hour (5299),1,AUTOMATIC,99,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_time,dim_time,H$dim time (5292)$day part (5301),1,AUTOMATIC,7,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_time,dim_time,H$dim time (5292)$is peak hour (5300),1,AUTOMATIC,5,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_time,dim_time,H$dim time (5292)$minute (5298),1,AUTOMATIC,23,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_quality,dim_quality,H$dim quality (6316)$is final (6321),1,AUTOMATIC,5,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_quality,dim_quality,H$dim quality (6316)$quality flag (6320),1,AUTOMATIC,6,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,fact_reading,fact_reading,H$fact reading (5120)$time key (5124),1,AUTOMATIC,483,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,fact_reading,fact_reading,H$fact reading (5120)$date key (5123),1,AUTOMATIC,1068,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,fact_reading,fact_reading,H$fact reading (5120)$quality key (5126),1,AUTOMATIC,6,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,fact_reading,fact_reading,H$fact reading (5120)$series key (5125),1,AUTOMATIC,12,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_series,dim_series,H$dim series (6005)$dataset id (6011),1,AUTOMATIC,12,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_series,dim_series,H$dim series (6005)$category (6013),1,AUTOMATIC,7,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_series,dim_series,H$dim series (6005)$series code (6009),1,AUTOMATIC,12,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_series,dim_series,H$dim series (6005)$unit (6012),1,AUTOMATIC,4,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_series,dim_series,H$dim series (6005)$is production (6016),1,AUTOMATIC,5,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_series,dim_series,H$dim series (6005)$fuel type (6014),1,AUTOMATIC,12,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_series,dim_series,H$dim series (6005)$is renewable (6015),1,AUTOMATIC,5,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_series,dim_series,H$dim series (6005)$series key (6008),1,AUTOMATIC,12,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_series,dim_series,H$dim series (6005)$series name (6010),1,AUTOMATIC,12,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,fact_reading,fact_reading,H$fact reading (5120)$value cmw (6501),1,AUTOMATIC,607235,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$date key (5539),1,AUTOMATIC,1068,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$year month (5545),1,AUTOMATIC,38,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$weekday no (5547),1,AUTOMATIC,10,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$month name (5544),1,AUTOMATIC,15,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$iso week (5546),1,AUTOMATIC,55,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$quarter (5542),1,AUTOMATIC,7,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$month no (5543),1,AUTOMATIC,15,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$year (5541),1,AUTOMATIC,6,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$weekday name (5548),1,AUTOMATIC,10,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$season (5550),1,AUTOMATIC,7,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$date (5540),1,AUTOMATIC,1068,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$holiday name (5551),1,AUTOMATIC,19,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$is weekend (5549),1,AUTOMATIC,5,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,H$dim date (5536)$is holiday (5552),1,AUTOMATIC,5,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,fact_reading,fact_reading,fact reading (5120),1,AUTOMATIC,4289261,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_time,dim_time,dim time (5292),1,AUTOMATIC,480,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_date,dim_date,dim date (5536),1,AUTOMATIC,1065,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_series,dim_series,dim series (6005),1,AUTOMATIC,9,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,dim_quality,dim_quality,dim quality (6316),1,AUTOMATIC,3,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected bb592161 3358 4fdd b613 0e99871f58f7 (6283),1,AUTOMATIC,12,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected cc8d015b ba22 4664 a1d2 93b41f2cb1a1 (5988),1,AUTOMATIC,1068,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 59186b4e 0bf5 452b b934 ca3da0f28401 (5519),1,AUTOMATIC,483,0
+2026-12-06T15:59:18+00:00,L3_run3,87243858-0126-42a9-941e-b9af68a0fb56,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 57c9538b ecf5 4423 a1e9 19e34fe9216c (6416),1,AUTOMATIC,6,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$date (5540),1,AUTOMATIC,1068,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_quality,dim_quality,H$dim quality (6316)$quality key (6319),1,AUTOMATIC,6,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$year month (5545),1,AUTOMATIC,38,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$is holiday (5552),1,AUTOMATIC,5,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$weekday no (5547),1,AUTOMATIC,10,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$quarter (5542),1,AUTOMATIC,7,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$month no (5543),1,AUTOMATIC,15,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$date key (5539),1,AUTOMATIC,1068,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$holiday name (5551),1,AUTOMATIC,19,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$season (5550),1,AUTOMATIC,7,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$year (5541),1,AUTOMATIC,6,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$is weekend (5549),1,AUTOMATIC,5,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$month name (5544),1,AUTOMATIC,15,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$iso week (5546),1,AUTOMATIC,55,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$weekday name (5548),1,AUTOMATIC,10,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_quality,dim_quality,H$dim quality (6316)$is final (6321),1,AUTOMATIC,5,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,H$fact reading (5120)$time key (5124),1,AUTOMATIC,483,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,H$fact reading (5120)$series key (5125),1,AUTOMATIC,12,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$time key (5295),1,AUTOMATIC,483,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,H$fact reading (5120)$date key (5123),1,AUTOMATIC,1068,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_quality,dim_quality,H$dim quality (6316)$quality flag (6320),1,AUTOMATIC,6,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$hour (5297),1,AUTOMATIC,27,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$time label (5296),1,AUTOMATIC,483,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$minute (5298),1,AUTOMATIC,23,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$quarter hour (5299),1,AUTOMATIC,99,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,H$fact reading (5120)$quality key (5126),1,AUTOMATIC,6,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,H$fact reading (5120)$value cmw (6501),1,AUTOMATIC,607235,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$series key (6008),1,AUTOMATIC,12,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$is peak hour (5300),1,AUTOMATIC,5,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$value mw min (6687),1,AUTOMATIC,22382,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$reading count (6689),1,AUTOMATIC,204,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$series name (6010),1,AUTOMATIC,12,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$is production (6016),1,AUTOMATIC,5,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$unit (6012),1,AUTOMATIC,4,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$category (6013),1,AUTOMATIC,7,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$value mw max (6688),1,AUTOMATIC,22651,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$date key (6683),1,AUTOMATIC,1068,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$day part (5301),1,AUTOMATIC,7,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$quality key (6685),1,AUTOMATIC,6,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$value mw avg (6686),1,AUTOMATIC,27026,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$series code (6009),1,AUTOMATIC,12,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$fuel type (6014),1,AUTOMATIC,12,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$series key (6684),1,AUTOMATIC,12,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$is renewable (6015),1,AUTOMATIC,5,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$dataset id (6011),1,AUTOMATIC,12,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,fact reading (5120),1,AUTOMATIC,4289261,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,dim time (5292),1,AUTOMATIC,480,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,dim date (5536),1,AUTOMATIC,1065,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,dim series (6005),1,AUTOMATIC,9,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_quality,dim_quality,dim quality (6316),1,AUTOMATIC,3,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,agg daily (6680),1,AUTOMATIC,27024,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 59186b4e 0bf5 452b b934 ca3da0f28401 (5519),1,AUTOMATIC,483,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 57c9538b ecf5 4423 a1e9 19e34fe9216c (6416),1,AUTOMATIC,6,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,R$agg daily (6680)$AutoDetected c2a9e466 2b97 4347 9371 21ceb1748cac (6911),1,AUTOMATIC,12,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,R$agg daily (6680)$AutoDetected 23930981 4464 4dd4 98de e5ea17a03650 (6912),1,AUTOMATIC,6,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected bb592161 3358 4fdd b613 0e99871f58f7 (6283),1,AUTOMATIC,12,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,R$agg daily (6680)$AutoDetected abed9e56 3829 4d85 9359 fb4f384a7f75 (6910),1,AUTOMATIC,1068,0
+2026-12-06T19:07:13+00:00,L4_run1,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected cc8d015b ba22 4664 a1d2 93b41f2cb1a1 (5988),1,AUTOMATIC,1068,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$date (5540),1,AUTOMATIC,1068,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_quality,dim_quality,H$dim quality (6316)$quality key (6319),1,AUTOMATIC,6,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$year month (5545),1,AUTOMATIC,38,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$is holiday (5552),1,AUTOMATIC,5,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$weekday no (5547),1,AUTOMATIC,10,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$quarter (5542),1,AUTOMATIC,7,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$month no (5543),1,AUTOMATIC,15,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$date key (5539),1,AUTOMATIC,1068,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$holiday name (5551),1,AUTOMATIC,19,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$season (5550),1,AUTOMATIC,7,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$year (5541),1,AUTOMATIC,6,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$is weekend (5549),1,AUTOMATIC,5,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$month name (5544),1,AUTOMATIC,15,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$iso week (5546),1,AUTOMATIC,55,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,H$dim date (5536)$weekday name (5548),1,AUTOMATIC,10,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_quality,dim_quality,H$dim quality (6316)$is final (6321),1,AUTOMATIC,5,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,H$fact reading (5120)$time key (5124),1,AUTOMATIC,483,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,H$fact reading (5120)$series key (5125),1,AUTOMATIC,12,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$time key (5295),1,AUTOMATIC,483,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,H$fact reading (5120)$date key (5123),1,AUTOMATIC,1068,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_quality,dim_quality,H$dim quality (6316)$quality flag (6320),1,AUTOMATIC,6,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$hour (5297),1,AUTOMATIC,27,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$time label (5296),1,AUTOMATIC,483,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$minute (5298),1,AUTOMATIC,23,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$quarter hour (5299),1,AUTOMATIC,99,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,H$fact reading (5120)$quality key (5126),1,AUTOMATIC,6,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,H$fact reading (5120)$value cmw (6501),1,AUTOMATIC,607235,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$series key (6008),1,AUTOMATIC,12,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$is peak hour (5300),1,AUTOMATIC,5,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$value mw min (6687),1,AUTOMATIC,22382,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$reading count (6689),1,AUTOMATIC,204,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$series name (6010),1,AUTOMATIC,12,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$is production (6016),1,AUTOMATIC,5,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$unit (6012),1,AUTOMATIC,4,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$category (6013),1,AUTOMATIC,7,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$value mw max (6688),1,AUTOMATIC,22651,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$date key (6683),1,AUTOMATIC,1068,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,H$dim time (5292)$day part (5301),1,AUTOMATIC,7,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$quality key (6685),1,AUTOMATIC,6,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$value mw avg (6686),1,AUTOMATIC,27026,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$series code (6009),1,AUTOMATIC,12,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$fuel type (6014),1,AUTOMATIC,12,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,H$agg daily (6680)$series key (6684),1,AUTOMATIC,12,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$is renewable (6015),1,AUTOMATIC,5,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,H$dim series (6005)$dataset id (6011),1,AUTOMATIC,12,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,fact reading (5120),1,AUTOMATIC,4289261,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_time,dim_time,dim time (5292),1,AUTOMATIC,480,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_date,dim_date,dim date (5536),1,AUTOMATIC,1065,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_series,dim_series,dim series (6005),1,AUTOMATIC,9,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,dim_quality,dim_quality,dim quality (6316),1,AUTOMATIC,3,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,agg daily (6680),1,AUTOMATIC,27024,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 59186b4e 0bf5 452b b934 ca3da0f28401 (5519),1,AUTOMATIC,483,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected 57c9538b ecf5 4423 a1e9 19e34fe9216c (6416),1,AUTOMATIC,6,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,R$agg daily (6680)$AutoDetected c2a9e466 2b97 4347 9371 21ceb1748cac (6911),1,AUTOMATIC,12,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,R$agg daily (6680)$AutoDetected 23930981 4464 4dd4 98de e5ea17a03650 (6912),1,AUTOMATIC,6,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected bb592161 3358 4fdd b613 0e99871f58f7 (6283),1,AUTOMATIC,12,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,agg_daily,agg_daily,R$agg daily (6680)$AutoDetected abed9e56 3829 4d85 9359 fb4f384a7f75 (6910),1,AUTOMATIC,1068,0
+2026-12-06T19:07:19+00:00,L4_run2,1424c18c-5107-4374-9e12-9a1d9ddca28b,Model,fact_reading,fact_reading,R$fact reading (5120)$AutoDetected cc8d015b ba22 4664 a1d2 93b41f2cb1a1 (5988),1,AUTOMATIC,1068,0

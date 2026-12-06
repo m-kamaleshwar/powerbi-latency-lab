@@ -24,3 +24,6 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# written by generate_dataset.py; level_sizes.csv from build_levels.py is the record
+results/raw/level0_size.csv

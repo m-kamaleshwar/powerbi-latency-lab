@@ -1,7 +1,9 @@
 -- question: Average MW per day for consumption
--- level 1: still no date table, so the day has to be derived per row.
+-- level 1: a real date column and a numeric value, so this is a plain
+-- storage engine aggregation. No text conversion per row any more.
 EVALUATE
 SUMMARIZECOLUMNS (
-    "Day", 'level1_typed'[timestamp_utc],
+    'level1_typed'[date],
     "Avg MW", CALCULATE ( AVERAGE ( 'level1_typed'[value_mw] ), 'level1_typed'[series_code] = "CONS_FI" )
 )
+ORDER BY 'level1_typed'[date]

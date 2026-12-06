@@ -8,8 +8,8 @@ Two facts explain most of what follows.
 
 **One. VertiPaq stores columns, not rows.** Each column is compressed on its
 own. The compression depends almost entirely on how many distinct values the
-column holds. A column with nine distinct values across three million rows costs
-almost nothing. A column with three million distinct values costs more than
+column holds. A column with nine distinct values across 4.3 million rows costs
+almost nothing. A column with millions of distinct values costs more than
 everything else in the model put together.
 
 **Two. A DAX query runs in two engines.** The storage engine scans compressed
@@ -29,7 +29,7 @@ cache. Slow DAX is usually DAX that has pushed work into the formula engine.
   million distinct values each. They are never used by any visual, and they can
   easily dominate the model.
 - Numbers stored as text (`"9 986,72"`) cannot be aggregated. Every measure
-  repairs the string per row, in the formula engine, three million times.
+  repairs the string per row, in the formula engine, 4.3 million times.
 - Dates stored as text have no order, no hierarchy and no time intelligence.
   Sorting `date_text` sorts alphabetically.
 - Auto date/time silently adds a hidden date table per date column.
@@ -69,7 +69,7 @@ are one to many, single direction. `dim_date` is marked as a date table.
 
 - The fact table is now keys and a number. Integer keys with low cardinality
   compress to very little.
-- Filters land on a nine-row or three-row dimension, not on three million rows,
+- Filters land on a nine-row or three-row dimension, not on 4.3 million rows,
   and propagate down the relationship. The engine filters a small table and
   intersects, instead of scanning a big one.
 - A real date table unlocks time intelligence, so `SAMEPERIODLASTYEAR` replaces
@@ -82,41 +82,54 @@ by 100 and stored as an integer. Compare the two columns in DAX Studio's
 VertiPaq Analyzer: value encoding on an integer beats dictionary encoding on a
 float, and the measure is identical after a divide.
 
-## Level 3: the same model, better DAX
+## Level 3: integer storage and a DAX rewrite
 
-**What changes.** Only the measures. Same tables, same relationships, same data.
+**What changes.** The fact value is stored as a whole number (`value_cmw`, MW x
+100) instead of a decimal, and the measures are rewritten for it. Same tables,
+same relationships, same visuals.
 
-| Pattern at level 2 | Pattern at level 3 | Why |
-|---|---|---|
-| `SUMX ( fact, fact[value] )` | `SUM ( fact[value_cmw] )` | a plain SUM is a storage-engine scan; SUMX over a table is an iterator |
-| filter inside the measure, repeated per group | `TREATAS` in the query filter, applied once | the filter is evaluated once instead of per cell |
-| `CALCULATE ( ..., dim[x] = "y" )` | `KEEPFILTERS ( dim[x] = "y" )` | intersects with the user's slicer instead of overwriting it |
-| division with `/` | `DIVIDE` | no error branch for the formula engine to carry |
-| the same expression written twice | a `VAR` evaluated once | the engine does not reliably deduplicate repeated subexpressions |
-| group by `month_name` (text) | group by `month_no` (integer), sorted by name | smaller datacache, correct sort order for free |
+| Change | What it is for |
+|---|---|
+| decimal `value_mw` replaced by integer `value_cmw` | whole numbers often compress better in VertiPaq; measured as model size |
+| `SUMX ( fact, fact[value] )` to `SUM ( fact[value_cmw] )` | readability. The engine runs a single-column SUMX as a plain scan anyway |
+| unit conversion on the total, not per row | one multiplication instead of 4.3 million |
+| the same expression written twice to a `VAR` | evaluated once, and easier to read |
+| `KEEPFILTERS ( dim[x] = "y" )` | meaning, not speed: intersects with a slicer instead of replacing it |
+| `/` to `DIVIDE` | safety: blank instead of an error on divide by zero |
 
-**What to expect.** Another large multiple, with no change to the data at all.
-This is the level that is worth the most to a working analyst, because it costs
-nothing but knowledge.
+**What to expect.** Probably little or no change in speed: by level 2 every
+question already runs in milliseconds, and the level 2 measures were already
+plain SUM and CALCULATE. That is worth showing. Most DAX performance advice is
+about fixing badly written measures; it does not make good ones faster. The
+measurable question here is whether integer storage makes the model smaller.
 
 ## Level 4: pre-aggregation
 
-**What changes.** A daily and an hourly summary table sit beside the fact.
-Measures read the summary. The detail is still there when someone drills in.
+**What changes.** A daily summary table, `agg_daily`, sits beside the fact: one
+row per day, series and quality flag, about 27,000 rows instead of 4.3 million.
+The measures read the summary. The fact stays in the model for detail.
 
-**Why it works.** A visual showing a daily trend over two years needs 730 points.
-At level 3 the engine computes those 730 points from 4.3 million rows on every
-interaction. At level 4 it reads 3 282 rows. The arithmetic does the rest.
+**Why it can help.** A daily trend over the whole period needs 1,065 points. At
+level 3 the engine computes them from 4.3 million rows; at level 4 it reads the
+summary. On a model this size the engine is already fast, so expect a small
+effect: the measured question is whether a summary table still pays its way
+once levels 1 to 3 are done.
 
-**The two traps.**
+**The three traps, all handled here.**
 
 - An average of averages is wrong unless every group has the same number of
-  readings. The aggregate carries `reading_count` and the measures weight by it.
-- A maximum cannot be recovered from an average. The aggregate carries
-  `value_mw_min` and `value_mw_max` so the peak question stays correct.
+  readings. The summary carries `reading_count` and the measures weight by it.
+- A maximum cannot be recovered from an average. The summary carries
+  `value_mw_min` and `value_mw_max`.
+- A summary only answers questions on the columns it was grouped by. The first
+  version was grouped by day and series only, which silently dropped the
+  quality flag the peak question filters on: it would have answered a different
+  question, faster. It is now grouped by quality as well, and
+  `src/check_levels.py` proves every level gives level 0's answers.
 
-**Where to stop.** Pre-aggregation adds a thing to maintain. Reach for it when
-levels 1 to 3 are done and the report is still slow, not before.
+**Where to stop.** A summary table is a second copy of the truth that has to be
+refreshed and reconciled. Reach for it when levels 1 to 3 are done and the
+report is still slow, not before.
 
 ---
 

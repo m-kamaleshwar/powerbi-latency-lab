@@ -1,20 +1,16 @@
--- question: Consumption GWh this year vs the same period last year
--- level 1: typed columns help, but without a marked date table the engine
--- still cannot use time intelligence, so the shift is manual.
+-- question: Consumption GWh this year vs last year
+-- level 1: still no date table, so the prior year is found by hand from the
+-- year column. Same definition as level 0: the whole of the previous year.
 DEFINE
     MEASURE 'level1_typed'[GWh] =
         CALCULATE ( SUM ( 'level1_typed'[value_mw] ) * 0.05 / 1000,
             'level1_typed'[series_code] = "CONS_FI" )
+    MEASURE 'level1_typed'[GWh PY] =
+        VAR ThisYear = SELECTEDVALUE ( 'level1_typed'[year] )
+        RETURN CALCULATE ( [GWh], 'level1_typed'[year] = ThisYear - 1 )
 EVALUATE
 SUMMARIZECOLUMNS (
-    "Year", YEAR ( 'level1_typed'[timestamp_utc] ),
+    'level1_typed'[year],
     "GWh", [GWh],
-    "GWh prior year",
-        VAR ThisYear = SELECTEDVALUE ( 'level1_typed'[timestamp_utc] )
-        RETURN
-            CALCULATE (
-                [GWh],
-                FILTER ( ALL ( 'level1_typed'[timestamp_utc] ),
-                    YEAR ( 'level1_typed'[timestamp_utc] ) = YEAR ( ThisYear ) - 1 )
-            )
+    "GWh prior year", [GWh PY]
 )

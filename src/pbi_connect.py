@@ -181,12 +181,12 @@ def clear_cache(client, catalog: str) -> None:
     client.query("EVALUATE ROW(\"warm\", 1)")
 
 
-def timed_query(client, statement: str) -> tuple[float, list]:
-    """Run a DAX statement, drain every row, return (milliseconds, rows)."""
+def timed_query(client, statement: str) -> tuple[float, list[str], list]:
+    """Run a DAX statement, drain every row, return (milliseconds, columns, rows)."""
     start = time.perf_counter()
-    _, rows = client.query(statement)
+    cols, rows = client.query(statement)
     elapsed_ms = (time.perf_counter() - start) * 1000.0
-    return elapsed_ms, rows
+    return elapsed_ms, cols, rows
 
 
 def main() -> None:

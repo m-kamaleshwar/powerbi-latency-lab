@@ -134,8 +134,8 @@ def run(args) -> None:
                     except Exception as exc:
                         print(f"    cache clear failed, timings are warm: {exc}")
                 try:
-                    ms, result = pbi_connect.timed_query(client, q["statement"])
-                    nrows, check = len(result), result_check(result)
+                    ms, cols, result = pbi_connect.timed_query(client, q["statement"])
+                    nrows, check = len(result), result_check(cols, result)
                 except Exception as exc:
                     print(f"    run {i}: FAILED {type(exc).__name__}: {str(exc)[:200]}")
                     rows.append({**_meta(q, stamp, label, i), "cache": cache_state,
@@ -180,21 +180,27 @@ def _meta(q, stamp, label, i) -> dict:
             "question": q["question"], "iteration": i}
 
 
-def result_check(rows: list) -> str:
-    """A short fingerprint of a query's answer, so every level can be proved
-    to return the same result. One row: its values. Many rows: the row count
-    and the sum of every numeric cell."""
+def result_check(cols: list[str], rows: list) -> str:
+    """A short fingerprint of a query's answer, so every level can be proved to
+    return the same result. Only measure columns count (DAX names them "[Name]");
+    group-by columns are left out, because one level may return the year as
+    text and another as a number for the same correct answer. One row: its
+    values. Many rows: row count and the sum of the measure cells.
+    Expected values: python src/check_levels.py"""
     if not rows:
         return "empty"
+
     def num(v):
         try:
             return float(v)
         except (TypeError, ValueError):
             return None
+    keep = [i for i, c in enumerate(cols) if str(c).startswith("[")] or list(range(len(cols)))
     if len(rows) == 1:
-        parts = [f"{num(v):,.2f}" if num(v) is not None else str(v) for v in rows[0]]
+        parts = [f"{num(rows[0][i]):,.2f}" if num(rows[0][i]) is not None else str(rows[0][i])
+                 for i in keep]
         return "= " + " | ".join(parts)
-    total = sum(n for r in rows for n in (num(v) for v in r) if n is not None)
+    total = sum(n for r in rows for n in (num(r[i]) for i in keep) if n is not None)
     return f"sum = {total:,.2f}"
 
 

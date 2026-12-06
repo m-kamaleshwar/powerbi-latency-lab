@@ -13,6 +13,11 @@ CALCULATE ( MAX ( 'fact_reading'[value_mw] ), 'dim_quality'[is_final] = TRUE () 
 
 Avg MW = AVERAGE ( 'fact_reading'[value_mw] )
 
+// Changed on purpose from levels 0 and 1. Those compared a year with the WHOLE
+// previous year, so 2026 (January to November) was set against all of 2025 and
+// showed a fall that did not happen. With a marked date table, the same period
+// last year is one function. The benchmark query q5 keeps the whole-year
+// definition so every level still answers the identical question.
 GWh prior year = CALCULATE ( [Total consumption GWh], SAMEPERIODLASTYEAR ( 'dim_date'[date] ) )
 
 YoY % = DIVIDE ( [Total consumption GWh] - [GWh prior year], [GWh prior year] )

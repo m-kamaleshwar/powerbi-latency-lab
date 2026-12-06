@@ -1,0 +1,392 @@
+source_file,run_label,event_id,parent_id,event_name,component,visual_title,bucket,duration_ms,query_text
+level3.json,level3,0aff31984da3b041de22,,User Action,Report Canvas,(unnamed visual),other_ms,,
+level3.json,level3,b67d176122151b303753,,User Action,Report Canvas,(unnamed visual),other_ms,,
+level3.json,level3,80343cae5505aa161447-8fea1d5930342c5e33d3,,Visual Container Lifecycle,,Text box,render_ms,119.0,
+level3.json,level3,36be0654-760f-4920-baf5-7fcc7a316499,80343cae5505aa161447-8fea1d5930342c5e33d3,Query,,Text box,dax_query_ms,12.0,
+level3.json,level3,7bfbd60f-451a-4b0e-af53-ea8abaf39e19,80343cae5505aa161447-8fea1d5930342c5e33d3,Render,,Text box,render_ms,107.0,
+level3.json,level3,aeee8520-e97c-43dc-9526-d211b14c8e41,7bfbd60f-451a-4b0e-af53-ea8abaf39e19,Data View Transform,,Text box,other_ms,1.0,
+level3.json,level3,d4b317fb924f03cf2fb8-4cdb8ad6af368a76898b,,Visual Container Lifecycle,,Text box,render_ms,118.0,
+level3.json,level3,8d4cd5dd-4dc0-431d-abcd-0a5a2a1d257f,d4b317fb924f03cf2fb8-4cdb8ad6af368a76898b,Query,,Text box,dax_query_ms,11.0,
+level3.json,level3,d00be7a0-3013-4c04-83d4-4dce687ecf15,d4b317fb924f03cf2fb8-4cdb8ad6af368a76898b,Render,,Text box,render_ms,108.0,
+level3.json,level3,8f2c8a2d-36f0-483b-8913-6122f515c775,d00be7a0-3013-4c04-83d4-4dce687ecf15,Data View Transform,,Text box,other_ms,1.0,
+level3.json,level3,323129515921d28d51cd-7a61b8e3cee0d32f2ff9,,Visual Container Lifecycle,,Peak output by series (MW),render_ms,295.0,
+level3.json,level3,0c86d071-a3ba-4953-9c87-0d433b4aef14,323129515921d28d51cd-7a61b8e3cee0d32f2ff9,Resolve Parameters,,Peak output by series (MW),other_ms,9.0,
+level3.json,level3,2602f536-f172-4491-b363-c73d5ebb07bf,323129515921d28d51cd-7a61b8e3cee0d32f2ff9,Query,,Peak output by series (MW),dax_query_ms,221.0,
+level3.json,level3,02ee8c92-ea03-438d-8d59-c256c5f2974a,323129515921d28d51cd-7a61b8e3cee0d32f2ff9,Render,,Peak output by series (MW),render_ms,65.0,
+level3.json,level3,87dfd131-7da3-4fba-a2fc-69fd2ea2d5d1,02ee8c92-ea03-438d-8d59-c256c5f2974a,Data View Transform,,Peak output by series (MW),other_ms,2.0,
+level3.json,level3,0a76890d-cab7-4cbb-abcd-c008847b45f9,02ee8c92-ea03-438d-8d59-c256c5f2974a,Visual Update Async,,Peak output by series (MW),other_ms,44.0,
+level3.json,level3,f37c0d3d-7fcd-4bd8-96fc-3caebb04b559,02ee8c92-ea03-438d-8d59-c256c5f2974a,Visual Update,,Peak output by series (MW),other_ms,0.0,
+level3.json,level3,db1bcdbb-1426-4470-9cbb-8dc0310cae57,2602f536-f172-4491-b363-c73d5ebb07bf,Execute Semantic Query,DSE,Peak output by series (MW),dax_query_ms,42.0,
+level3.json,level3,663c7802-6825-445e-8039-501b74b29fa4,2602f536-f172-4491-b363-c73d5ebb07bf,Query Generation,,Peak output by series (MW),dax_query_ms,3.0,
+level3.json,level3,04d460d8-c218-479b-97f4-7d48c7f45a92,2602f536-f172-4491-b363-c73d5ebb07bf,Query Pending,,Peak output by series (MW),dax_query_ms,2.0,
+level3.json,level3,51bd2231-f8bb-4b04-a51a-6c61d6d5d499,2602f536-f172-4491-b363-c73d5ebb07bf,Parse Query Result,,Peak output by series (MW),dax_query_ms,1.0,
+level3.json,level3,46154a1c-b0f4-4d3c-992d-4b82b49abeef,db1bcdbb-1426-4470-9cbb-8dc0310cae57,Execute DAX Query,DSE,Peak output by series (MW),dax_query_ms,24.0,"DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS({2024}, 'dim_date'[Year])
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS('dim_series'[series_code], __DS0FilterTable, ""Peak_MW"", 'fact_reading'[Peak MW])
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(1001, __DS0Core, [Peak_MW], 0, 'dim_series'[series_code], 1)
+
+EVALUATE
+	__DS0PrimaryWindowed
+
+ORDER BY
+	[Peak_MW] DESC, 'dim_series'[series_code]"
+level3.json,level3,79FA59ED-DF0C-4B57-A2BC-26D3BBFA9F06,46154a1c-b0f4-4d3c-992d-4b82b49abeef,Execute Query,AS,Peak output by series (MW),dax_query_ms,7.0,
+level3.json,level3,694EE5A1-66F4-4F74-BAFD-2FD9E008B2E6,79FA59ED-DF0C-4B57-A2BC-26D3BBFA9F06,Serialize Rowset,AS,Peak output by series (MW),other_ms,0.0,
+level3.json,level3,d37f864e60fda6cca3dd-d6d2837714131bbb6260,,Visual Container Lifecycle,,Average consumption by day (MW),render_ms,294.0,
+level3.json,level3,46aea6bb-c22d-4d21-80eb-9f3d54bc544b,d37f864e60fda6cca3dd-d6d2837714131bbb6260,Resolve Parameters,,Average consumption by day (MW),other_ms,7.0,
+level3.json,level3,498c6ee4-bc26-4519-a95a-34846ed0e733,d37f864e60fda6cca3dd-d6d2837714131bbb6260,Query,,Average consumption by day (MW),dax_query_ms,231.0,
+level3.json,level3,b3103ab7-68d3-43e3-b240-ea8d9abee5db,d37f864e60fda6cca3dd-d6d2837714131bbb6260,Render,,Average consumption by day (MW),render_ms,56.0,
+level3.json,level3,ac720edc-4b52-40e8-87d1-7c6776612f44,b3103ab7-68d3-43e3-b240-ea8d9abee5db,Data View Transform,,Average consumption by day (MW),other_ms,2.0,
+level3.json,level3,404f90e5-695b-4ff4-aa1a-ec3b7956c593,b3103ab7-68d3-43e3-b240-ea8d9abee5db,Visual Update Async,,Average consumption by day (MW),other_ms,43.0,
+level3.json,level3,20a039c1-43e4-45c8-8c5d-d318d120ce1f,b3103ab7-68d3-43e3-b240-ea8d9abee5db,Visual Update,,Average consumption by day (MW),other_ms,0.0,
+level3.json,level3,1d21d566-42b5-44b4-968f-cc8fcf54edbd,498c6ee4-bc26-4519-a95a-34846ed0e733,Execute Semantic Query,DSE,Average consumption by day (MW),dax_query_ms,47.0,
+level3.json,level3,6d0334ab-3854-4b28-b4a3-f52b58d65813,498c6ee4-bc26-4519-a95a-34846ed0e733,Query Generation,,Average consumption by day (MW),dax_query_ms,2.0,
+level3.json,level3,de32a0e7-0473-4d97-851b-5e385988a616,498c6ee4-bc26-4519-a95a-34846ed0e733,Query Pending,,Average consumption by day (MW),dax_query_ms,2.0,
+level3.json,level3,769fc93f-271a-471d-9f13-5084ef384824,498c6ee4-bc26-4519-a95a-34846ed0e733,Parse Query Result,,Average consumption by day (MW),dax_query_ms,3.0,
+level3.json,level3,1a2a5e78-3080-46e0-a344-8c210eb196c7,1d21d566-42b5-44b4-968f-cc8fcf54edbd,Execute DAX Query,DSE,Average consumption by day (MW),dax_query_ms,24.0,"DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS({2024}, 'dim_date'[Year])
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			'dim_date'[date],
+			__DS0FilterTable,
+			""Avg_Consumption_MW"", 'fact_reading'[Avg Consumption MW]
+		)
+
+	VAR __DS0IntersectionCount = CALCULATE(COUNTROWS(__DS0Core))
+
+	VAR __DS0BodyBinnedSample = 
+		SAMPLEAXISWITHLOCALMINMAX(3500, __DS0Core, 'dim_date'[date], [Avg_Consumption_MW], 350, , ALPHABETICAL, ASC, 105000, 60)
+
+EVALUATE
+	ROW(
+	""DS0IntersectionCount"", __DS0IntersectionCount
+)
+
+EVALUATE
+	__DS0BodyBinnedSample
+
+ORDER BY
+	'dim_date'[date]"
+level3.json,level3,9A8F46D4-1B7F-4C17-A8FF-EA6D8575B6F3,1a2a5e78-3080-46e0-a344-8c210eb196c7,Execute Query,AS,Average consumption by day (MW),dax_query_ms,10.0,
+level3.json,level3,810695CF-16BD-4FD2-99B2-B7536FE0D3F9,9A8F46D4-1B7F-4C17-A8FF-EA6D8575B6F3,Serialize Rowset,AS,Average consumption by day (MW),other_ms,3.0,
+level3.json,level3,4955fe54725df28a3151-0f8fd3ae146f6eaf3aca,,Visual Container Lifecycle,,Text box,render_ms,114.0,
+level3.json,level3,19ca51ee-8409-4f63-b642-72e57d4b8d84,4955fe54725df28a3151-0f8fd3ae146f6eaf3aca,Query,,Text box,dax_query_ms,9.0,
+level3.json,level3,59b0de3a-7618-4298-b008-058c9607e65a,4955fe54725df28a3151-0f8fd3ae146f6eaf3aca,Render,,Text box,render_ms,105.0,
+level3.json,level3,6b3ab92c-97b8-4c71-9d60-fcb5b5124f5a,59b0de3a-7618-4298-b008-058c9607e65a,Data View Transform,,Text box,other_ms,1.0,
+level3.json,level3,410a623fdb883b44b658-66a74828d9130bf856a4,,Visual Container Lifecycle,,Year,render_ms,302.0,
+level3.json,level3,bab40ca3-fb9d-4630-8914-67e9122a2cc9,410a623fdb883b44b658-66a74828d9130bf856a4,Resolve Parameters,,Year,other_ms,12.0,
+level3.json,level3,27a969a1-3a8a-45e4-a94c-7a1d5d4c69cd,410a623fdb883b44b658-66a74828d9130bf856a4,Query,,Year,dax_query_ms,190.0,
+level3.json,level3,77c71be9-0330-4a9f-b6fb-9a8c2a1c827f,410a623fdb883b44b658-66a74828d9130bf856a4,Render,,Year,render_ms,100.0,
+level3.json,level3,7c0d0583-2b30-4c15-b7b1-ad118876d463,77c71be9-0330-4a9f-b6fb-9a8c2a1c827f,Data View Transform,,Year,other_ms,2.0,
+level3.json,level3,ce2268da-a04d-4bf3-99b0-9618375de5f9,77c71be9-0330-4a9f-b6fb-9a8c2a1c827f,Visual Update Async,,Year,other_ms,89.0,
+level3.json,level3,a0fdc7e2-cabc-445a-8265-eb1a92a0cd48,77c71be9-0330-4a9f-b6fb-9a8c2a1c827f,Visual Update,,Year,other_ms,0.0,
+level3.json,level3,b0773702-e079-4bbf-824a-afadbc44dfa2,27a969a1-3a8a-45e4-a94c-7a1d5d4c69cd,Execute Semantic Query,DSE,Year,dax_query_ms,41.0,
+level3.json,level3,99820baf-47b9-48aa-8101-06be9bb9dc34,27a969a1-3a8a-45e4-a94c-7a1d5d4c69cd,Query Generation,,Year,dax_query_ms,1.0,
+level3.json,level3,37cf0ef9-f0b4-4e55-96b4-0142e594ca75,27a969a1-3a8a-45e4-a94c-7a1d5d4c69cd,Query Pending,,Year,dax_query_ms,1.0,
+level3.json,level3,c40ed036-83af-4d3f-9c4a-f7735a66cc13,27a969a1-3a8a-45e4-a94c-7a1d5d4c69cd,Parse Query Result,,Year,dax_query_ms,2.0,
+level3.json,level3,c0908abb-5b46-48f9-9b9b-859233f00e5b,b0773702-e079-4bbf-824a-afadbc44dfa2,Execute DAX Query,DSE,Year,dax_query_ms,21.0,"DEFINE
+	VAR __DS0Core = 
+		VALUES('dim_date'[Year])
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(501, __DS0Core, 'dim_date'[Year], 1)
+
+EVALUATE
+	__DS0PrimaryWindowed
+
+ORDER BY
+	'dim_date'[Year]"
+level3.json,level3,0AE552F3-0294-490F-9870-F2820D8B97BD,c0908abb-5b46-48f9-9b9b-859233f00e5b,Execute Query,AS,Year,dax_query_ms,4.0,
+level3.json,level3,29C037E9-C79E-4F5B-B744-402064B8EE55,0AE552F3-0294-490F-9870-F2820D8B97BD,Serialize Rowset,AS,Year,other_ms,0.0,
+level3.json,level3,9c98cb0c3a8774ceacd3-473f932729146c58f328,,Visual Container Lifecycle,,Card,render_ms,316.0,
+level3.json,level3,e52ac1d7-825e-448e-bc5d-56cd32bfa983,9c98cb0c3a8774ceacd3-473f932729146c58f328,Resolve Parameters,,Card,other_ms,4.0,
+level3.json,level3,934c2884-f7e6-4b91-a01e-331a46048904,9c98cb0c3a8774ceacd3-473f932729146c58f328,Query,,Card,dax_query_ms,200.0,
+level3.json,level3,8e8c6ae0-9a6b-4aca-ba5b-fc8ddb112653,9c98cb0c3a8774ceacd3-473f932729146c58f328,Render,,Card,render_ms,112.0,
+level3.json,level3,6235655d-50a8-4c6e-847a-38e2d78fcdcd,8e8c6ae0-9a6b-4aca-ba5b-fc8ddb112653,Data View Transform,,Card,other_ms,1.0,
+level3.json,level3,d2df2001-69e1-48f9-9c6c-46f6ee688c6b,8e8c6ae0-9a6b-4aca-ba5b-fc8ddb112653,Visual Update Async,,Card,other_ms,93.0,
+level3.json,level3,6e3dd346-3293-4422-960f-14544eae4bd8,8e8c6ae0-9a6b-4aca-ba5b-fc8ddb112653,Visual Update,,Card,other_ms,0.0,
+level3.json,level3,cc5b76b8-9dc3-491b-aa17-ae7614457620,934c2884-f7e6-4b91-a01e-331a46048904,Execute Semantic Query,DSE,Card,dax_query_ms,42.0,
+level3.json,level3,71abae3a-0dd6-45ea-85f8-807789866065,934c2884-f7e6-4b91-a01e-331a46048904,Query Generation,,Card,dax_query_ms,1.0,
+level3.json,level3,2f9cb054-c62e-40de-94e9-4dab0784097f,934c2884-f7e6-4b91-a01e-331a46048904,Query Pending,,Card,dax_query_ms,1.0,
+level3.json,level3,02ebf90f-f31f-42df-a2fd-7bc0bf97e6eb,934c2884-f7e6-4b91-a01e-331a46048904,Parse Query Result,,Card,dax_query_ms,0.0,
+level3.json,level3,36a741a5-be6d-41d4-baec-7afab9ae733b,cc5b76b8-9dc3-491b-aa17-ae7614457620,Execute DAX Query,DSE,Card,dax_query_ms,24.0,"DEFINE VAR __DS0FilterTable = 
+	TREATAS({2024}, 'dim_date'[Year])
+
+EVALUATE
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		""Total_consumption_GWh"", IGNORE('fact_reading'[Total consumption GWh]),
+		""GWh_prior_year"", IGNORE('fact_reading'[GWh prior year]),
+		""YoY__"", IGNORE('fact_reading'[YoY %])
+	)"
+level3.json,level3,766833E4-52C6-4436-81EB-45F81977B58F,36a741a5-be6d-41d4-baec-7afab9ae733b,Execute Query,AS,Card,dax_query_ms,10.0,
+level3.json,level3,06B0A3EF-0404-4F6A-8EB2-8175248C469C,766833E4-52C6-4436-81EB-45F81977B58F,Serialize Rowset,AS,Card,other_ms,0.0,
+level3.json,level3,3663a07654068064c26b-e8c9090343eb121c3b02,,Visual Container Lifecycle,,Average output by month and series (MW),render_ms,343.0,
+level3.json,level3,fd672024-c2d8-4386-b1a4-43f7e19b6126,3663a07654068064c26b-e8c9090343eb121c3b02,Resolve Parameters,,Average output by month and series (MW),other_ms,2.0,
+level3.json,level3,006983b9-902f-4431-b389-1166d845d772,3663a07654068064c26b-e8c9090343eb121c3b02,Query,,Average output by month and series (MW),dax_query_ms,203.0,
+level3.json,level3,388de6d6-9a94-4073-8469-5fb9af00b638,3663a07654068064c26b-e8c9090343eb121c3b02,Render,,Average output by month and series (MW),render_ms,137.0,
+level3.json,level3,c1b39b26-5c36-402f-9f77-7e53174a67b6,388de6d6-9a94-4073-8469-5fb9af00b638,Data View Transform,,Average output by month and series (MW),other_ms,2.0,
+level3.json,level3,660d9534-1940-42a3-862e-c678bc0a8fb7,388de6d6-9a94-4073-8469-5fb9af00b638,Visual Update Async,,Average output by month and series (MW),other_ms,119.0,
+level3.json,level3,b12a6a18-4082-41a4-942c-c6669c56b2ca,388de6d6-9a94-4073-8469-5fb9af00b638,Visual Update,,Average output by month and series (MW),other_ms,0.0,
+level3.json,level3,3cb42f8f-d89e-418a-8369-a8781f2b2acd,006983b9-902f-4431-b389-1166d845d772,Execute Semantic Query,DSE,Average output by month and series (MW),dax_query_ms,44.0,
+level3.json,level3,4631075e-7048-4634-984c-d41b98cb0459,006983b9-902f-4431-b389-1166d845d772,Query Generation,,Average output by month and series (MW),dax_query_ms,2.0,
+level3.json,level3,476ce4cb-1e8b-4e8d-a593-0b2abbc7bd34,006983b9-902f-4431-b389-1166d845d772,Query Pending,,Average output by month and series (MW),dax_query_ms,1.0,
+level3.json,level3,eb8c8b2f-347c-4b5a-b54b-2b564a302cec,006983b9-902f-4431-b389-1166d845d772,Parse Query Result,,Average output by month and series (MW),dax_query_ms,1.0,
+level3.json,level3,bc240a70-2c59-46f2-a878-53e81247c0e4,3cb42f8f-d89e-418a-8369-a8781f2b2acd,Execute DAX Query,DSE,Average output by month and series (MW),dax_query_ms,24.0,"DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS({2024}, 'dim_date'[Year])
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			ROLLUPADDISSUBTOTAL('dim_date'[Year], ""IsGrandTotalRowTotal""),
+			'dim_date'[month_name],
+			'dim_date'[month_no],
+			__DS0FilterTable,
+			""Avg_MW"", 'fact_reading'[Avg MW]
+		)
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(
+			102,
+			SUMMARIZE(__DS0Core, 'dim_date'[Year], [IsGrandTotalRowTotal]),
+			[IsGrandTotalRowTotal],
+			0,
+			'dim_date'[Year],
+			1
+		)
+
+	VAR __DS0SecondaryBase = 
+		SUMMARIZE(__DS0Core, 'dim_date'[month_name], 'dim_date'[month_no])
+
+	VAR __DS0Secondary = 
+		TOPN(102, __DS0SecondaryBase, 'dim_date'[month_no], 1, 'dim_date'[month_name], 1)
+
+	VAR __DS0BodyLimited = 
+		NATURALLEFTOUTERJOIN(
+			__DS0PrimaryWindowed,
+			SUBSTITUTEWITHINDEX(
+				__DS0Core,
+				""ColumnIndex"",
+				__DS0Secondary,
+				'dim_date'[month_no],
+				ASC,
+				'dim_date'[month_name],
+				ASC
+			)
+		)
+
+EVALUATE
+	__DS0Secondary
+
+ORDER BY
+	'dim_date'[month_no], 'dim_date'[month_name]
+
+EVALUATE
+	__DS0BodyLimited
+
+ORDER BY
+	[IsGrandTotalRowTotal] DESC, 'dim_date'[Year], [ColumnIndex]"
+level3.json,level3,5696949D-9B74-46D8-9067-C69E464AE75D,bc240a70-2c59-46f2-a878-53e81247c0e4,Execute Query,AS,Average output by month and series (MW),dax_query_ms,10.0,
+level3.json,level3,2BC612D9-977E-4F7E-A6B3-D168C68907A2,5696949D-9B74-46D8-9067-C69E464AE75D,Serialize Rowset,AS,Average output by month and series (MW),other_ms,0.0,
+level3.json,level3,f12f1f78959aa2356935,,User Action,Report Canvas,(unnamed visual),other_ms,,
+level3.json,level3,80343cae5505aa161447-529846eb21c8b4cd5a1d,,Visual Container Lifecycle,,Text box,render_ms,70.0,
+level3.json,level3,68d9f772-cbc4-4af4-b4a2-8f7f1737b4d9,80343cae5505aa161447-529846eb21c8b4cd5a1d,Query,,Text box,dax_query_ms,14.0,
+level3.json,level3,f96033a5-6f55-4792-bf7b-3aeb4c8762db,80343cae5505aa161447-529846eb21c8b4cd5a1d,Render,,Text box,render_ms,57.0,
+level3.json,level3,8f2ecd83-e078-42e4-a7e3-db1433a926f9,f96033a5-6f55-4792-bf7b-3aeb4c8762db,Data View Transform,,Text box,other_ms,1.0,
+level3.json,level3,d4b317fb924f03cf2fb8-84508c1ceec1e1309f95,,Visual Container Lifecycle,,Text box,render_ms,70.0,
+level3.json,level3,0187ff4e-b932-4fdd-8f6f-0130c497407b,d4b317fb924f03cf2fb8-84508c1ceec1e1309f95,Query,,Text box,dax_query_ms,12.0,
+level3.json,level3,34d2ea30-6f83-4d02-ba68-608350caab17,d4b317fb924f03cf2fb8-84508c1ceec1e1309f95,Render,,Text box,render_ms,57.0,
+level3.json,level3,40b3df1f-3517-4299-bef0-1acd27f0c84e,34d2ea30-6f83-4d02-ba68-608350caab17,Data View Transform,,Text box,other_ms,0.0,
+level3.json,level3,323129515921d28d51cd-b5b20024ce1153eb03c5,,Visual Container Lifecycle,,Peak output by series (MW),render_ms,206.0,
+level3.json,level3,9e86ebfc-494e-4990-b646-3d1bd58ec98d,323129515921d28d51cd-b5b20024ce1153eb03c5,Resolve Parameters,,Peak output by series (MW),other_ms,11.0,
+level3.json,level3,0198d7c0-c144-44d0-98f8-941d095ccd4c,323129515921d28d51cd-b5b20024ce1153eb03c5,Query,,Peak output by series (MW),dax_query_ms,142.0,
+level3.json,level3,b368d54e-394c-4127-9420-266d35920a01,323129515921d28d51cd-b5b20024ce1153eb03c5,Render,,Peak output by series (MW),render_ms,53.0,
+level3.json,level3,8265f1bf-1a6b-4f72-972e-2b97018083d9,b368d54e-394c-4127-9420-266d35920a01,Data View Transform,,Peak output by series (MW),other_ms,2.0,
+level3.json,level3,bce9582f-43f0-4f24-8cc8-99056270d331,b368d54e-394c-4127-9420-266d35920a01,Visual Update Async,,Peak output by series (MW),other_ms,44.0,
+level3.json,level3,8505667d-d746-4d41-9c48-bcb90b97c3e6,b368d54e-394c-4127-9420-266d35920a01,Visual Update,,Peak output by series (MW),other_ms,0.0,
+level3.json,level3,4839ce3a-9947-4c97-9072-ac6addc7b6bb,0198d7c0-c144-44d0-98f8-941d095ccd4c,Execute Semantic Query,DSE,Peak output by series (MW),dax_query_ms,30.0,
+level3.json,level3,50ef9fd1-774b-4940-838d-f2060885b953,0198d7c0-c144-44d0-98f8-941d095ccd4c,Query Generation,,Peak output by series (MW),dax_query_ms,2.0,
+level3.json,level3,a0b0a178-94ab-4ecc-91f7-96fc425dbd91,0198d7c0-c144-44d0-98f8-941d095ccd4c,Query Pending,,Peak output by series (MW),dax_query_ms,1.0,
+level3.json,level3,073c2adf-4c0a-486d-a8a9-0f7f3c47461b,0198d7c0-c144-44d0-98f8-941d095ccd4c,Parse Query Result,,Peak output by series (MW),dax_query_ms,1.0,
+level3.json,level3,538cf1f6-a6b8-4a82-adef-85e040ac0791,4839ce3a-9947-4c97-9072-ac6addc7b6bb,Execute DAX Query,DSE,Peak output by series (MW),dax_query_ms,9.0,"DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS({2024}, 'dim_date'[Year])
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS('dim_series'[series_code], __DS0FilterTable, ""Peak_MW"", 'fact_reading'[Peak MW])
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(1001, __DS0Core, [Peak_MW], 0, 'dim_series'[series_code], 1)
+
+EVALUATE
+	__DS0PrimaryWindowed
+
+ORDER BY
+	[Peak_MW] DESC, 'dim_series'[series_code]"
+level3.json,level3,B6FA9F57-49C0-4AFF-97F9-CE3B5E91F8A8,538cf1f6-a6b8-4a82-adef-85e040ac0791,Execute Query,AS,Peak output by series (MW),dax_query_ms,3.0,
+level3.json,level3,3F23BDB3-34DF-424E-B542-8682328A4A89,B6FA9F57-49C0-4AFF-97F9-CE3B5E91F8A8,Serialize Rowset,AS,Peak output by series (MW),other_ms,0.0,
+level3.json,level3,d37f864e60fda6cca3dd-71b3b008d20fb6921739,,Visual Container Lifecycle,,Average consumption by day (MW),render_ms,205.0,
+level3.json,level3,f4c08bc7-f947-49bb-b766-cc2a0849a8be,d37f864e60fda6cca3dd-71b3b008d20fb6921739,Resolve Parameters,,Average consumption by day (MW),other_ms,10.0,
+level3.json,level3,3cb0aff4-31cc-4c92-9fea-6d66f77c783c,d37f864e60fda6cca3dd-71b3b008d20fb6921739,Query,,Average consumption by day (MW),dax_query_ms,138.0,
+level3.json,level3,af202ff6-e0b8-43de-8d6b-d4e5b221b50f,d37f864e60fda6cca3dd-71b3b008d20fb6921739,Render,,Average consumption by day (MW),render_ms,57.0,
+level3.json,level3,5e6c3a39-7b57-4e51-a15a-38d0c71ad9f1,af202ff6-e0b8-43de-8d6b-d4e5b221b50f,Data View Transform,,Average consumption by day (MW),other_ms,2.0,
+level3.json,level3,6411672f-3b94-461e-be93-148c5be2d3fb,af202ff6-e0b8-43de-8d6b-d4e5b221b50f,Visual Update Async,,Average consumption by day (MW),other_ms,43.0,
+level3.json,level3,47f140fa-ba0c-4935-998b-82ab09fee2e2,af202ff6-e0b8-43de-8d6b-d4e5b221b50f,Visual Update,,Average consumption by day (MW),other_ms,0.0,
+level3.json,level3,358f8d0e-2c3b-42f3-a062-c846c01b5c99,3cb0aff4-31cc-4c92-9fea-6d66f77c783c,Execute Semantic Query,DSE,Average consumption by day (MW),dax_query_ms,26.0,
+level3.json,level3,d9621802-554e-44bc-8fc5-62f821df6951,3cb0aff4-31cc-4c92-9fea-6d66f77c783c,Query Generation,,Average consumption by day (MW),dax_query_ms,1.0,
+level3.json,level3,24dd34ef-c8b8-4d1b-b45b-cda9250d6216,3cb0aff4-31cc-4c92-9fea-6d66f77c783c,Query Pending,,Average consumption by day (MW),dax_query_ms,2.0,
+level3.json,level3,353fdf06-4e95-492f-8f65-18c7f6654942,3cb0aff4-31cc-4c92-9fea-6d66f77c783c,Parse Query Result,,Average consumption by day (MW),dax_query_ms,4.0,
+level3.json,level3,2c2b855a-1881-4222-b50b-2f9788913f1e,358f8d0e-2c3b-42f3-a062-c846c01b5c99,Execute DAX Query,DSE,Average consumption by day (MW),dax_query_ms,17.0,"DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS({2024}, 'dim_date'[Year])
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			'dim_date'[date],
+			__DS0FilterTable,
+			""Avg_Consumption_MW"", 'fact_reading'[Avg Consumption MW]
+		)
+
+	VAR __DS0IntersectionCount = CALCULATE(COUNTROWS(__DS0Core))
+
+	VAR __DS0BodyBinnedSample = 
+		SAMPLEAXISWITHLOCALMINMAX(3500, __DS0Core, 'dim_date'[date], [Avg_Consumption_MW], 350, , ALPHABETICAL, ASC, 105000, 60)
+
+EVALUATE
+	ROW(
+	""DS0IntersectionCount"", __DS0IntersectionCount
+)
+
+EVALUATE
+	__DS0BodyBinnedSample
+
+ORDER BY
+	'dim_date'[date]"
+level3.json,level3,B0B1DEDA-75F4-4F55-9915-41B4719AB918,2c2b855a-1881-4222-b50b-2f9788913f1e,Execute Query,AS,Average consumption by day (MW),dax_query_ms,6.0,
+level3.json,level3,B52D775A-DA24-4C2D-BF13-978D9CD3067A,B0B1DEDA-75F4-4F55-9915-41B4719AB918,Serialize Rowset,AS,Average consumption by day (MW),other_ms,0.0,
+level3.json,level3,4955fe54725df28a3151-5f5625ca5ebca6b65c0f,,Visual Container Lifecycle,,Text box,render_ms,65.0,
+level3.json,level3,5e652618-fadc-4ab8-9f6f-545eafa3959e,4955fe54725df28a3151-5f5625ca5ebca6b65c0f,Query,,Text box,dax_query_ms,10.0,
+level3.json,level3,d1ab0ab0-9ad1-4a3e-aadb-17a4fd3bb9dc,4955fe54725df28a3151-5f5625ca5ebca6b65c0f,Render,,Text box,render_ms,55.0,
+level3.json,level3,bf806318-179e-46bd-a499-1509a8b9a945,d1ab0ab0-9ad1-4a3e-aadb-17a4fd3bb9dc,Data View Transform,,Text box,other_ms,1.0,
+level3.json,level3,410a623fdb883b44b658-8fd404f2eafa9a7cef49,,Visual Container Lifecycle,,Year,render_ms,244.0,
+level3.json,level3,1abbcfec-7aa1-4b62-a68f-cdca2d22bec2,410a623fdb883b44b658-8fd404f2eafa9a7cef49,Resolve Parameters,,Year,other_ms,15.0,
+level3.json,level3,15a2bad0-0261-48aa-a1bb-250ba7a3d425,410a623fdb883b44b658-8fd404f2eafa9a7cef49,Query,,Year,dax_query_ms,114.0,
+level3.json,level3,74e559f4-c995-4f78-a6ed-6e80e03d56b7,410a623fdb883b44b658-8fd404f2eafa9a7cef49,Render,,Year,render_ms,115.0,
+level3.json,level3,d23108fe-6280-43ad-8f59-6a7f9079b9bf,74e559f4-c995-4f78-a6ed-6e80e03d56b7,Data View Transform,,Year,other_ms,1.0,
+level3.json,level3,2350d215-f206-483d-a253-e51682f0ccf5,74e559f4-c995-4f78-a6ed-6e80e03d56b7,Visual Update Async,,Year,other_ms,94.0,
+level3.json,level3,9cb68130-aedc-4f0d-b3a2-edd11a71f3c4,74e559f4-c995-4f78-a6ed-6e80e03d56b7,Visual Update,,Year,other_ms,0.0,
+level3.json,level3,56754115-2e70-4199-9823-02573edb4d22,15a2bad0-0261-48aa-a1bb-250ba7a3d425,Execute Semantic Query,DSE,Year,dax_query_ms,20.0,
+level3.json,level3,a6435dea-5b44-436f-b3ff-b0c79ddac5bf,15a2bad0-0261-48aa-a1bb-250ba7a3d425,Query Generation,,Year,dax_query_ms,1.0,
+level3.json,level3,2697c81f-b2c1-49a5-96b5-823dd79d68d1,15a2bad0-0261-48aa-a1bb-250ba7a3d425,Query Pending,,Year,dax_query_ms,1.0,
+level3.json,level3,56e169cc-7345-471a-b468-f8d13eac348d,15a2bad0-0261-48aa-a1bb-250ba7a3d425,Parse Query Result,,Year,dax_query_ms,0.0,
+level3.json,level3,71349c6d-6c88-4760-a08f-c99ad4345617,56754115-2e70-4199-9823-02573edb4d22,Execute DAX Query,DSE,Year,dax_query_ms,16.0,"DEFINE
+	VAR __DS0Core = 
+		VALUES('dim_date'[Year])
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(501, __DS0Core, 'dim_date'[Year], 1)
+
+EVALUATE
+	__DS0PrimaryWindowed
+
+ORDER BY
+	'dim_date'[Year]"
+level3.json,level3,D47632F8-F953-4AEE-BD95-8441C32396E2,71349c6d-6c88-4760-a08f-c99ad4345617,Execute Query,AS,Year,dax_query_ms,4.0,
+level3.json,level3,98F68BD0-16AE-4827-A54F-181EE6984661,D47632F8-F953-4AEE-BD95-8441C32396E2,Serialize Rowset,AS,Year,other_ms,0.0,
+level3.json,level3,9c98cb0c3a8774ceacd3-8add124799a2af19db73,,Visual Container Lifecycle,,Card,render_ms,181.0,
+level3.json,level3,21264033-a8df-4279-820b-3f00124d96df,9c98cb0c3a8774ceacd3-8add124799a2af19db73,Resolve Parameters,,Card,other_ms,7.0,
+level3.json,level3,81806f55-3cf1-42dd-90c6-50a0c86aace4,9c98cb0c3a8774ceacd3-8add124799a2af19db73,Query,,Card,dax_query_ms,83.0,
+level3.json,level3,8d6493c3-4daa-4c0d-8de8-ea467e697bbe,9c98cb0c3a8774ceacd3-8add124799a2af19db73,Render,,Card,render_ms,90.0,
+level3.json,level3,b434b757-b952-4c09-9e7a-1f5ff2279300,8d6493c3-4daa-4c0d-8de8-ea467e697bbe,Data View Transform,,Card,other_ms,3.0,
+level3.json,level3,3889fafe-b5ab-4b88-ae62-4879144638ae,8d6493c3-4daa-4c0d-8de8-ea467e697bbe,Visual Update Async,,Card,other_ms,82.0,
+level3.json,level3,36a4c5f8-edd0-45f7-a28c-f7b4d7628f79,8d6493c3-4daa-4c0d-8de8-ea467e697bbe,Visual Update,,Card,other_ms,0.0,
+level3.json,level3,4674f45c-1e17-402d-8e99-a6716edb97f9,81806f55-3cf1-42dd-90c6-50a0c86aace4,Execute Semantic Query,DSE,Card,dax_query_ms,20.0,
+level3.json,level3,d407a043-b93b-4831-974f-e4fc6c5f12ed,81806f55-3cf1-42dd-90c6-50a0c86aace4,Query Generation,,Card,dax_query_ms,1.0,
+level3.json,level3,cba22a6e-91f6-48e3-905e-092e1559df72,81806f55-3cf1-42dd-90c6-50a0c86aace4,Query Pending,,Card,dax_query_ms,1.0,
+level3.json,level3,4a8bbeb0-f7d2-49db-ab31-07345f78a37a,81806f55-3cf1-42dd-90c6-50a0c86aace4,Parse Query Result,,Card,dax_query_ms,0.0,
+level3.json,level3,03dbcc78-575e-457f-9aa7-64578e6da095,4674f45c-1e17-402d-8e99-a6716edb97f9,Execute DAX Query,DSE,Card,dax_query_ms,17.0,"DEFINE VAR __DS0FilterTable = 
+	TREATAS({2024}, 'dim_date'[Year])
+
+EVALUATE
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		""Total_consumption_GWh"", IGNORE('fact_reading'[Total consumption GWh]),
+		""GWh_prior_year"", IGNORE('fact_reading'[GWh prior year]),
+		""YoY__"", IGNORE('fact_reading'[YoY %])
+	)"
+level3.json,level3,AD91C9FC-37E6-4095-8D61-66C9CA6F36FA,03dbcc78-575e-457f-9aa7-64578e6da095,Execute Query,AS,Card,dax_query_ms,7.0,
+level3.json,level3,CF164584-F18C-4877-9197-246C90ACB410,AD91C9FC-37E6-4095-8D61-66C9CA6F36FA,Serialize Rowset,AS,Card,other_ms,0.0,
+level3.json,level3,3663a07654068064c26b-939252dc61dbf6b99d8f,,Visual Container Lifecycle,,Average output by month and series (MW),render_ms,282.0,
+level3.json,level3,0fee66aa-016a-47ca-ae8f-330e47cda20c,3663a07654068064c26b-939252dc61dbf6b99d8f,Resolve Parameters,,Average output by month and series (MW),other_ms,4.0,
+level3.json,level3,e949c49a-320b-4ad8-a60b-3a8de9452c7f,3663a07654068064c26b-939252dc61dbf6b99d8f,Query,,Average output by month and series (MW),dax_query_ms,193.0,
+level3.json,level3,f8f25e8a-14df-4394-8890-a6bc7316aa28,3663a07654068064c26b-939252dc61dbf6b99d8f,Render,,Average output by month and series (MW),render_ms,83.0,
+level3.json,level3,902731ee-f2b7-472c-b8bb-de710ee3e9cb,f8f25e8a-14df-4394-8890-a6bc7316aa28,Data View Transform,,Average output by month and series (MW),other_ms,3.0,
+level3.json,level3,673e781f-e985-4aea-aa52-76ebd347e91b,f8f25e8a-14df-4394-8890-a6bc7316aa28,Visual Update Async,,Average output by month and series (MW),other_ms,43.0,
+level3.json,level3,c84dbcc8-0c7d-447d-8705-944458b7e8f1,f8f25e8a-14df-4394-8890-a6bc7316aa28,Visual Update,,Average output by month and series (MW),other_ms,0.0,
+level3.json,level3,1c5a4a19-d90c-480d-a770-b0f56a19787c,e949c49a-320b-4ad8-a60b-3a8de9452c7f,Execute Semantic Query,DSE,Average output by month and series (MW),dax_query_ms,38.0,
+level3.json,level3,13349b7c-776c-427b-8095-315d69297a31,e949c49a-320b-4ad8-a60b-3a8de9452c7f,Query Generation,,Average output by month and series (MW),dax_query_ms,2.0,
+level3.json,level3,7880c5bd-e6b3-4e1d-8077-65d0a1b0a059,e949c49a-320b-4ad8-a60b-3a8de9452c7f,Query Pending,,Average output by month and series (MW),dax_query_ms,1.0,
+level3.json,level3,9453814d-cb7a-4a98-af69-b2323c37e33d,e949c49a-320b-4ad8-a60b-3a8de9452c7f,Parse Query Result,,Average output by month and series (MW),dax_query_ms,1.0,
+level3.json,level3,e0203cb6-eb80-4c5d-9abd-6ba22738bb2e,1c5a4a19-d90c-480d-a770-b0f56a19787c,Execute DAX Query,DSE,Average output by month and series (MW),dax_query_ms,13.0,"DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS({2024}, 'dim_date'[Year])
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			ROLLUPADDISSUBTOTAL('dim_date'[Year], ""IsGrandTotalRowTotal""),
+			'dim_date'[month_name],
+			'dim_date'[month_no],
+			__DS0FilterTable,
+			""Avg_MW"", 'fact_reading'[Avg MW]
+		)
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(
+			102,
+			SUMMARIZE(__DS0Core, 'dim_date'[Year], [IsGrandTotalRowTotal]),
+			[IsGrandTotalRowTotal],
+			0,
+			'dim_date'[Year],
+			1
+		)
+
+	VAR __DS0SecondaryBase = 
+		SUMMARIZE(__DS0Core, 'dim_date'[month_name], 'dim_date'[month_no])
+
+	VAR __DS0Secondary = 
+		TOPN(102, __DS0SecondaryBase, 'dim_date'[month_no], 1, 'dim_date'[month_name], 1)
+
+	VAR __DS0BodyLimited = 
+		NATURALLEFTOUTERJOIN(
+			__DS0PrimaryWindowed,
+			SUBSTITUTEWITHINDEX(
+				__DS0Core,
+				""ColumnIndex"",
+				__DS0Secondary,
+				'dim_date'[month_no],
+				ASC,
+				'dim_date'[month_name],
+				ASC
+			)
+		)
+
+EVALUATE
+	__DS0Secondary
+
+ORDER BY
+	'dim_date'[month_no], 'dim_date'[month_name]
+
+EVALUATE
+	__DS0BodyLimited
+
+ORDER BY
+	[IsGrandTotalRowTotal] DESC, 'dim_date'[Year], [ColumnIndex]"
+level3.json,level3,D16D1730-A137-4C7E-A776-12F9EFF12A1E,e0203cb6-eb80-4c5d-9abd-6ba22738bb2e,Execute Query,AS,Average output by month and series (MW),dax_query_ms,3.0,
+level3.json,level3,DD310B0A-7B90-42F3-8E58-CACF86833EBF,D16D1730-A137-4C7E-A776-12F9EFF12A1E,Serialize Rowset,AS,Average output by month and series (MW),other_ms,0.0,

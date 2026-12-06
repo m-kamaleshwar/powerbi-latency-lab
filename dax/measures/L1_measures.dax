@@ -14,12 +14,8 @@ CALCULATE ( MAX ( 'level1_typed'[value_mw] ), 'level1_typed'[quality_flag] = "FI
 Avg MW = AVERAGE ( 'level1_typed'[value_mw] )
 
 GWh prior year =
-VAR ThisYear = YEAR ( MAX ( 'level1_typed'[timestamp_utc] ) )
+VAR ThisYear = MAX ( 'level1_typed'[year] )
 RETURN
-    CALCULATE (
-        [Total consumption GWh],
-        FILTER ( ALL ( 'level1_typed'[timestamp_utc] ),
-            YEAR ( 'level1_typed'[timestamp_utc] ) = ThisYear - 1 )
-    )
+    CALCULATE ( [Total consumption GWh], 'level1_typed'[year] = ThisYear - 1 )
 
 YoY % = DIVIDE ( [Total consumption GWh] - [GWh prior year], [GWh prior year] )

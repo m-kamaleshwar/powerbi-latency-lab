@@ -1,8 +1,9 @@
 -- question: Peak MW by series
 -- The daily aggregate keeps min and max, so the true peak survives
--- aggregation. Averages alone would not have.
+-- aggregation. Averages alone would not have. quality_key is kept in the
+-- aggregate so the FINAL-only filter from levels 0 to 3 still applies.
 EVALUATE
 SUMMARIZECOLUMNS (
     'dim_series'[series_name],
-    "Peak MW", MAX ( 'agg_daily'[value_mw_max] )
+    "Peak MW", CALCULATE ( MAX ( 'agg_daily'[value_mw_max] ), 'dim_quality'[is_final] = TRUE () )
 )

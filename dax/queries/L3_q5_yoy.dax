@@ -1,6 +1,7 @@
--- question: Consumption GWh this year vs the same period last year
--- level 3: one measure definition reused, variables instead of repeated
--- CALCULATE, DIVIDE instead of a division that can throw.
+-- question: Consumption GWh this year vs last year
+-- level 3: integer column, the measure written once with a variable.
+-- Benchmark definition, identical at every level: the WHOLE previous year
+-- (see L2_q5). The report card uses SAMEPERIODLASTYEAR, as at level 2.
 DEFINE
     MEASURE 'fact_reading'[GWh] =
         VAR CentiMW =
@@ -11,11 +12,11 @@ DEFINE
         RETURN
             DIVIDE ( CentiMW, 100 ) * 0.05 / 1000
     MEASURE 'fact_reading'[GWh PY] =
-        CALCULATE ( [GWh], SAMEPERIODLASTYEAR ( 'dim_date'[date] ) )
+        VAR ThisYear = SELECTEDVALUE ( 'dim_date'[year] )
+        RETURN CALCULATE ( [GWh], REMOVEFILTERS ( 'dim_date' ), 'dim_date'[year] = ThisYear - 1 )
 EVALUATE
 SUMMARIZECOLUMNS (
     'dim_date'[year],
     "GWh", [GWh],
-    "GWh prior year", [GWh PY],
-    "YoY %", DIVIDE ( [GWh] - [GWh PY], [GWh PY] )
+    "GWh prior year", [GWh PY]
 )

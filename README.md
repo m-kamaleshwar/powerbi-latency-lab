@@ -13,9 +13,9 @@ one of them on an ordinary 8 GB laptop.
 
 **Status:** version 1.0. All five levels built and measured on 6 December 2026.
 Every level is proved to return exactly the same answers as the first, so every
-speed difference below is a fair comparison. Lint and tests run in GitHub
-Actions on every push. Next: report screenshots for each level, and a repeat on
-a bigger machine with more data.
+speed difference below is a fair comparison. The five reports are included as
+Power BI templates, without data. Lint and tests run in GitHub Actions on every
+push.
 
 **Want to try it right now?** The whole pipeline runs without an API key: see
 [Try it without an API key](#try-it-without-an-api-key).
@@ -158,8 +158,26 @@ measured, and their limits, is in
 
 ## The Power BI report
 
-The five report files are not committed: level 0 alone is about 240 MB, beyond
-GitHub's file limit. They are rebuilt from the data in a few steps each, and
+All five reports are in [`powerbi/templates/`](powerbi/templates/) as Power BI
+templates (`.pbit`): the page, the model, the relationships, the measures and
+the Power Query steps, without any data. Each is about 30 KB.
+
+| Template | Level |
+|---|---|
+| `level0_naive.pbit` | 0: one flat text table |
+| `level1_typed.pbit` | 1: typed and pruned |
+| `level2_star.pbit` | 2: star schema |
+| `level3_dax.pbit` | 3: integer value, DAX rewritten |
+| `level4_agg.pbit` | 4: daily summary table |
+
+To open one, build the data first (step 4 below), then open the template in
+Power BI Desktop. It asks for one parameter, `DataFolder`: the full path to
+your `data\levels\` folder, ending with a backslash, for example
+`C:\projects\powerbi-latency-lab\data\levels\`. Power BI then loads the data and
+shows the same page that was measured.
+
+The working `.pbix` files are not committed: level 0 alone is about 240 MB,
+beyond GitHub's file limit. To build the reports from scratch instead,
 [`powerbi/README.md`](powerbi/README.md) gives the steps for every level. Each
 level is built as a copy of the one before, so the visuals and their formatting
 stay identical and only the model underneath changes.
@@ -293,6 +311,7 @@ powerbi-latency-lab/
 │   └── measures/                    # the six measures for each level's report
 ├── powerbi/
 │   ├── README.md                    # how to build each level, step by step
+│   ├── templates/                   # the five reports as .pbit templates, no data
 │   └── theme/fingrid-dark.json      # the report theme
 ├── docs/
 │   ├── optimization-levels.md       # what each level changes and why
@@ -319,12 +338,8 @@ powerbi-latency-lab/
 - [x] Time five questions at every level against the Power BI Desktop engine, cache cleared each run
 - [x] Record every level in Performance Analyzer, with a control for machine noise
 - [x] Publish the results, charts and method
+- [x] Publish the five reports as Power BI templates, with the data folder as a parameter
 - [x] Lint and test in GitHub Actions on every push
-- [ ] Add report screenshots for each level
-- [ ] Replace each benchmark query with the visual's own query, so engine and page figures line up exactly
-- [ ] Split storage-engine and formula-engine time with DAX Studio server timings
-- [ ] Repeat on a bigger machine and with ten times the rows
-- [ ] Publish the video walkthrough on [Data Engineering with Kamal](https://www.youtube.com/@dataengwithkamal)
 
 ## Setup and run, step by step
 
@@ -342,6 +357,9 @@ python -m pytest tests -q
 python src/generate_dataset.py --synthetic
 python src/build_levels.py
 ```
+
+The templates in `powerbi/templates/` open on synthetic data too. Point
+`DataFolder` at your `data\levels\` folder.
 
 `src/check_levels.py` is written for the real data period and will report
 mismatches on synthetic data; that is expected. Everything below is only
@@ -404,12 +422,16 @@ interrupted. `check_levels.py` should end with **ALL LEVELS MATCH LEVEL 0**. Its
 expected answers are for January 2024 to November 2026; a different period
 needs new expected values in the script.
 
-### 5. Build the five Power BI files
+### 5. Open the five Power BI reports
 
-Follow [`powerbi/README.md`](powerbi/README.md): level 0 from the CSV, then
-each level as a copy of the one before. Two settings matter at level 0: turn
-off automatic type detection before loading, and set the file origin to UTF-8
-(65001).
+The quickest way: open each template in `powerbi/templates/` and give it your
+`data\levels\` folder as `DataFolder`, ending with a backslash. Save each one as
+a `.pbix` to keep the loaded data.
+
+To build them from scratch instead, follow [`powerbi/README.md`](powerbi/README.md):
+level 0 from the CSV, then each level as a copy of the one before. Two settings
+matter at level 0: turn off automatic type detection before loading, and set
+the file origin to UTF-8 (65001).
 
 ### 6. Connect Python to Power BI Desktop (Windows only)
 

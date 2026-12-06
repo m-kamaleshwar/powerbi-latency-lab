@@ -6,10 +6,10 @@ data/levels/*
 
 # Power BI working files. The .pbix files are never committed: a level 0 file
 # holding 4.3 million rows is well past GitHub's 100 MB limit, and git cannot
-# diff them. The repo ships the data pipeline, the DAX and the build recipe.
+# diff them. The templates in powerbi/templates/ (.pbit, no data, about 30 KB
+# each) are committed instead.
 *.pbix
 *.pbix.bak
-*.pbit
 
 # Performance Analyzer exports land here before parsing
 results/raw/*.json
